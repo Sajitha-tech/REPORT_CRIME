@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CrimeSync</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+   {% load static %}
+  
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+<div class="container">
+    
+
+    <h1>CrimeSync</h1>
+    <p class="subtitle">
+       <b> Secure Case Management & Reporting System. Please select your role to access the portal.</b>
+    </p>
+
+    <div class="cards">
+
+         <a href="{% url 'login' %}?role=CITIZEN" class="card">
+            <div class="card-icon citizen">👤</div>
+            <h3>Citizen Portal</h3>
+            <p>File reports and track case status</p>
+        </a>
+
+        <a href="{% url 'login' %}?role=OFFICER" class="card">
+            <div class="card-icon officer">⚖️</div>
+            <h3>Officer Portal</h3>
+            <p>Manage assigned cases and investigations</p>
+        </a>
+
+        <a href="{% url 'login' %}?role=ADMIN" class="card">
+            <div class="card-icon admin">🛡️</div>
+            <h3>Admin Portal</h3>
+            <p>System oversight and case assignment</p>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
