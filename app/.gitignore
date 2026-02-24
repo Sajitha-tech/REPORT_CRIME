@@ -7,10 +7,12 @@ __pycache__/
 *.pyo
 
 # Django
-db.sqlite3
+
 
 # VS Code
 .vscode/
 
 # Environment variables
 .env
+
+db.sqlite3
