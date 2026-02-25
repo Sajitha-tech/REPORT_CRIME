@@ -1,0 +1,67 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/citizen.css' %}">
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>My Reports</li>
+        </ul>
+
+        <div class="profile">
+            <h4>{{ request.user.username }}</h4>
+            <p>Citizen</p>
+            <a href="{% url 'logout' %}">Sign Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome, {{ request.user.username }}</h1>
+        <p>Track your reports or file a new one.</p>
+
+        <a href="{% url 'filecase' %}" class="file-btn">
+            + File Case
+        </a>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Reports</h3>
+                <h1>{{ total_reports }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Active Investigations</h3>
+                <h1>{{ active_reports }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Resolved Cases</h3>
+                <h1>{{ resolved_reports }}</h1>
+            </div>
+        </div>
+
+        <h2>Your Recent Reports</h2>
+
+        {% for report in reports %}
+        <div class="report-card">
+            <h4>{{ report.title }}</h4>
+            <p>Status: {{ report.status }}</p>
+            <p>Filed on: {{ report.created_at }}</p>
+        </div>
+        {% empty %}
+        <p>No reports filed yet.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

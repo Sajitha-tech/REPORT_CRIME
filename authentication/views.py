@@ -1,0 +1,149 @@
+from django.shortcuts import render,redirect
+from django.contrib import auth 
+from django.contrib.auth import login as auth_login
+from django.contrib import messages
+from .models import *
+from .forms import CitizenSignupForm, OfficerSignupForm,LoginForm
+from django.core.mail import send_mail
+from django.contrib.auth import get_user_model
+import random
+
+def home(request):
+    return render(request,'home.html')
+
+def login(request):
+    role = request.GET.get("role", "CITIZEN")
+
+    if request.method == "POST":
+        form = LoginForm(request.POST)
+
+        if form.is_valid():
+            user = form.cleaned_data["user"]
+            auth_login(request, user)
+
+            if user.role == "CITIZEN":
+                return redirect("citizen")
+            elif user.role in ["OFFICER", "ADMIN"]:
+                return redirect("home")
+
+    else:
+        form = LoginForm()
+
+    return render(request, "login.html", {
+        "form": form,
+        "role": role
+    })
+
+def logout(request):
+    auth.logout(request)
+    return redirect('home')
+
+
+
+
+def signup(request):
+    role = request.GET.get("role")
+
+    if role == "OFFICER":
+        form_class = OfficerSignupForm
+    else:
+        form_class = CitizenSignupForm
+        role = "CITIZEN"
+
+    if request.method == "POST":
+        form = form_class(request.POST)
+
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.role = role
+            user.set_password(form.cleaned_data["password"])
+            user.save()
+
+            return redirect("login")
+
+    else:
+        form = form_class()
+
+    return render(request, "signup.html", {
+        "form": form,
+        "role": role
+    })
+
+
+
+
+User = get_user_model()
+
+def forgot_password(request):
+    if request.method == "POST":
+        email = request.POST.get("email")
+
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            messages.error(request, "Email not registered")
+            return redirect("forgot_password")
+
+        otp = random.randint(100000, 999999)
+
+        request.session['reset_email'] = email
+        request.session['reset_otp'] = str(otp)
+
+        send_mail(
+            subject="CRIMESYNC – Password Reset OTP Verification",
+            message=f"""
+Dear User,
+
+We received a request to reset your password.
+
+Your One-Time Password (OTP) is:
+
+🔐 {otp}
+
+Do not share this code.
+
+Team CRIMESYNC
+""",
+            from_email="your_email@gmail.com",
+            recipient_list=[email],
+        )
+
+        return redirect("verify_otp")
+
+    return render(request, "forgot_password.html")
+
+
+def verify_otp(request):
+    if request.method == "POST":
+        entered_otp = request.POST.get("otp")
+        session_otp = request.session.get("reset_otp")
+
+        if entered_otp == session_otp:
+            return redirect("reset_password")
+        else:
+            messages.error(request, "Invalid OTP")
+
+    return render(request, "verify_otp.html")
+
+
+def reset_password(request):
+    if request.method == "POST":
+        password = request.POST.get("password")
+        confirm = request.POST.get("confirm_password")
+
+        if password != confirm:
+            messages.error(request, "Passwords do not match")
+            return redirect("reset_password")
+
+        email = request.session.get("reset_email")
+        user = User.objects.get(email=email)
+
+        user.set_password(password)
+        user.save()
+
+        request.session.flush()  # clear OTP session
+
+        messages.success(request, "Password reset successful")
+        return redirect("login")
+
+    return render(request, "reset_password.html")

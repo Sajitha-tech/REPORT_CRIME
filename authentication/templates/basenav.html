@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CrimeSync</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            CrimeSync
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+
+            {% if user.is_authenticated %}
+
+                <!-- If on file case page show Back -->
+                {% if request.path == "/citizen/file-case/" %}
+                    <li>
+                        <a href="{% url 'citizen' %}">← Back</a>
+                    </li>
+                {% endif %}
+
+                <!-- If logged in show logout -->
+                <li class="username">Hi, {{ user.username }}</li>
+
+                <li>
+                    <a href="{% url 'logout' %}">Logout</a>
+                </li>
+
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

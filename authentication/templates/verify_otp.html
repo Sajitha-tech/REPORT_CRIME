@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP - CrimeSync</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container">
+    <h2 class="auth-title">OTP Verification</h2>
+    <p class="auth-subtext">Enter the 6-digit OTP sent to your email</p>
+
+    <form method="POST" id="otpForm">
+        {% csrf_token %}
+
+        <div class="otp-wrapper">
+            <input type="text" maxlength="1" class="otp-box" required>
+            <input type="text" maxlength="1" class="otp-box" required>
+            <input type="text" maxlength="1" class="otp-box" required>
+            <input type="text" maxlength="1" class="otp-box" required>
+            <input type="text" maxlength="1" class="otp-box" required>
+            <input type="text" maxlength="1" class="otp-box" required>
+        </div>
+
+        <!-- Hidden full OTP value -->
+        <input type="hidden" name="otp" id="fullOtp">
+
+        <div class="timer">
+            Resend OTP in <span id="countdown">60</span> seconds
+        </div>
+
+        <div style="text-align:center; margin-bottom:15px;">
+            <button type="button" id="resendBtn" class="resend-btn" disabled>
+                Resend OTP
+            </button>
+        </div>
+
+        <button type="submit" class="auth-btn">Verify OTP</button>
+    </form>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-box");
+    const hiddenInput = document.getElementById("fullOtp");
+
+    // Auto move
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", (e) => {
+            if (e.target.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+            updateOtp();
+        });
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && index > 0 && !input.value) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    function updateOtp() {
+        let otp = "";
+        inputs.forEach(input => otp += input.value);
+        hiddenInput.value = otp;
+    }
+
+    // Countdown Timer
+    let timeLeft = 60;
+    const countdown = document.getElementById("countdown");
+    const resendBtn = document.getElementById("resendBtn");
+
+    const timer = setInterval(() => {
+        timeLeft--;
+        countdown.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            resendBtn.disabled = false;
+            countdown.textContent = "0";
+        }
+    }, 1000);
+
+    resendBtn.addEventListener("click", () => {
+        window.location.href = "{% url 'forgot_password' %}";
+    });
+</script>
+
+</body>
+</html>

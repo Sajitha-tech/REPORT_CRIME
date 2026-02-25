@@ -1,0 +1,255 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.5)),
+        url("../images/crime2.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* centered for both */
+    padding: 40px 20px;
+}
+
+/* ================= AUTH CARD (BOTH PAGES) ================= */
+.auth-container {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 50px;
+    width: 450px;              /* balanced width */
+    max-width: 95%;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.auth-container:hover {
+    transform: translateY(-3px);
+}
+
+/* ================= TITLE ================= */
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 24px;
+    color: #b91c1c;
+}
+
+/* ================= FORM GROUP ================= */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* ================= INPUT ================= */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2);
+    background: white;
+}
+
+textarea {
+    resize: none;
+    min-height: 80px;
+}
+
+/* ================= BUTTON ================= */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(220, 38, 38, 0.4);
+}
+
+/* ================= LINKS ================= */
+.auth-container p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.auth-container a {
+    color: #b91c1c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ERRORS ================= */
+.error,
+.errorlist {
+    list-style: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+/* ================= OTP / RESET PAGES ================= */
+
+.auth-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #b91c1c;
+}
+
+.auth-subtext {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+
+
+.auth-link-small {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.auth-link-small a {
+    color: #b91c1c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link-small a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= ADVANCED OTP ================= */
+
+.otp-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.otp-box {
+    width: 45px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    transition: 0.3s ease;
+}
+
+.otp-box:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    outline: none;
+    background: white;
+}
+
+.timer {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.resend-btn {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.resend-btn:disabled {
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+/* Forgot Password Centered */
+.forgot-link {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.forgot-link a {
+    font-size: 14px;
+    color: #b91c1c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-link a:hover {
+    text-decoration: underline;
+}
+
+
+.signup-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.signup-link a {
+    color: #b91c1c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
