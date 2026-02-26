@@ -17,4 +17,8 @@ class User(AbstractUser):
 
     # Officer-only field
     designation = models.CharField(max_length=100, blank=True,null=True)
- 
+    def save(self, *args, **kwargs):
+        # 🔥 If superuser → force role to ADMIN
+        if self.is_superuser:
+            self.role = 'ADMIN'
+        super().save(*args, **kwargs)

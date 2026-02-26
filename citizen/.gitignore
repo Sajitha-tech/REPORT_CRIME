@@ -1,41 +1,16 @@
-# ===============================
-# 🐍 Python
-# ===============================
+# Python cache
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 
-# ===============================
-# 🌍 Virtual Environment
-# ===============================
+# Virtual environment
 venv/
 env/
-ENV/
 
-# ===============================
-# 🧠 Django
-# ===============================
+# Database
 db.sqlite3
+
+# Uploaded files
 media/
-staticfiles/
 
-# Ignore migrations (except __init__.py)
-**/migrations/*
-!**/migrations/__init__.py
-
-# ===============================
-# 🔐 Environment Variables
-# ===============================
+# Environment variables
 .env
-
-# ===============================
-# 🖥 VS Code
-# ===============================
-.vscode/
-
-# ===============================
-# OS Files
-# ===============================
-.DS_Store
-Thumbs.db

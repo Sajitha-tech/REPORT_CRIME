@@ -1,0 +1,166 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    <div class="admin-container">
+
+        <!-- ================= SIDEBAR ================= -->
+        <div class="admin-sidebar">
+            <div>
+               
+<br>
+                <ul class="sidebar-menu">
+                    <li class="active">Dashboard</li>
+                  <li class="menu-item">
+    <a href="{% url 'admin_all_cases' %}">All Cases</a>
+</li>
+                    <li>Officers</li>
+                </ul>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <p class="admin-name">{{ request.user.username }}</p>
+                    <small>Admin</small>
+                </div>
+
+                <a href="{% url 'logout' %}" class="logout-btn">Sign Out</a>
+            </div>
+        </div>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <div class="admin-main">
+
+            <h1>Dashboard</h1>
+            <p class="subtitle">System overview, case assignments, and analytics.</p>
+
+            <!-- ===== STATS CARDS ===== -->
+            <div class="stats-container">
+
+                <div class="stat-card dark">
+                    <h2>{{ total_cases }}</h2>
+                    <p>Total Cases in System</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ pending_cases }}</h2>
+                    <p>Pending Assignment</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ investigating_cases }}</h2>
+                    <p>Under Investigation</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>{{ active_officers }}</h2>
+                    <p>Active Officers</p>
+                </div>
+
+            </div>
+
+            <!-- ===== CASE REGISTRY ===== -->
+            <h2 class="section-title">Case Registry</h2>
+
+            <div class="table-wrapper">
+                <table class="case-table">
+                    <thead>
+                        <tr>
+                            <th>Case ID</th>
+                            <th>Date/Time</th>
+                            <th>Category & Title</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for case in complaints %}
+                        <tr>
+
+                            <td>{{ case.case_id }}</td>
+
+                            <td>{{ case.created_at|date:"M d, H:i" }}</td>
+
+                            <td>
+                                <strong>{{ case.title }}</strong><br>
+                                <small>{{ case.get_category_display }}</small>
+                            </td>
+
+                            <td>
+                                <form method="POST">
+                                    {% csrf_token %}
+
+
+                                    <select name="status" onchange="this.form.submit()" class="status-dropdown">
+
+                                        {% for value, label in case.STATUS_CHOICES %}
+
+                                        <option value="{{ value }}" {% if case.status == value %} selected {% endif %}>
+                                            {{ label }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+                                </form>
+                            </td>
+
+                            <td>
+                                {% if case.assigned_officer %}
+                                {{ case.assigned_officer.username }}
+                                {% else %}
+                                <form method="POST" class="assign-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="complaint_id" value="{{ case.id }}">
+
+                                    <select name="officer_id" onchange="this.form.submit()">
+                                        <option value="">Assign Officer...</option>
+
+                                        {% for officer in officers %}
+
+                                        {% if officer.active_cases >= 5 %}
+                                        <option value="{{ officer.id }}" disabled>
+                                            🔴 {{ officer.username }} ({{ officer.active_cases }} full)
+                                        </option>
+
+                                        {% elif officer.active_cases >= 3 %}
+                                        <option value="{{ officer.id }}">
+                                            🟡 {{ officer.username }} ({{ officer.active_cases }} busy)
+                                        </option>
+
+                                        {% else %}
+                                        <option value="{{ officer.id }}">
+                                            🟢 {{ officer.username }} ({{ officer.active_cases }} free)
+                                        </option>
+
+                                        {% endif %}
+
+                                        {% endfor %}
+
+                                    </select>
+                                </form>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No cases found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

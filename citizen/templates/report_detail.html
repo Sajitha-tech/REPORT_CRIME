@@ -1,0 +1,33 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/citizen.css' %}">
+
+<div class="main-content">
+
+    <h2>{{ report.title }}</h2>
+<br>
+    <div class="report-card">
+        <p><strong>Status:</strong> {{ report.get_status_display }}</p>
+        <p><strong>Location:</strong> {{ report.location }}</p>
+        <p><strong>Category:</strong> {{ report.category }}</p>
+        <p><strong>Description:</strong></p>
+        <p>{{ report.description }}</p>
+        <p><strong>Filed on:</strong> {{ report.created_at }}</p>
+
+        {% if report.proof %}
+            <p><strong>Proof:</strong></p>
+            
+        <img src="{{ report.proof.url }}" 
+             alt="Proof Image" 
+             class="proof-image">
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="{% url 'citizen' %}" class="file-btn">← Back to Dashboard</a>
+
+</div>
+
+{% endblock %}

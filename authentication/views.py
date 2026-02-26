@@ -11,6 +11,10 @@ import random
 def home(request):
     return render(request,'home.html')
 
+from django.http import HttpResponseForbidden
+from django.shortcuts import redirect, render
+from django.contrib.auth import login as auth_login
+
 def login(request):
     role = request.GET.get("role", "CITIZEN")
 
@@ -19,12 +23,19 @@ def login(request):
 
         if form.is_valid():
             user = form.cleaned_data["user"]
+
+           
+
             auth_login(request, user)
 
             if user.role == "CITIZEN":
                 return redirect("citizen")
-            elif user.role in ["OFFICER", "ADMIN"]:
-                return redirect("home")
+
+            elif user.role == "OFFICER":
+                return redirect("officer")  # create this
+
+            elif user.role == "ADMIN":
+                return redirect("admin_dashboard")  # URL name
 
     else:
         form = LoginForm()

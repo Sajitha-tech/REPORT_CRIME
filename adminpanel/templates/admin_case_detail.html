@@ -1,0 +1,53 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<div class="case-details">
+
+    <h2>Case Details</h2>
+
+    <div class="case-info">
+        <strong>Case ID:</strong>
+        <span>{{ case.case_id }}</span>
+
+        <strong>Title:</strong>
+        <span>{{ case.title }}</span>
+
+        <strong>Description:</strong>
+        <span>{{ case.description }}</span>
+
+        <strong>Category:</strong>
+        <span>{{ case.get_category_display }}</span>
+
+        <strong>Status:</strong>
+<span class="case-status {{ case.status|lower }}">
+    {{ case.get_status_display }}
+</span>
+
+        <strong>Filed By:</strong>
+        <span>{{ case.user.username }}</span>
+
+        <strong>Assigned Officer:</strong>
+        <span>
+            {% if case.assigned_officer %}
+                {{ case.assigned_officer.username }}
+            {% else %}
+                Not Assigned
+            {% endif %}
+        </span>
+    </div>
+
+    {% if case.proof %}
+        <img src="{{ case.proof.url }}" 
+             alt="Proof Image" 
+             class="proof-image">
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'admin_all_cases' %}" class="back-btn">
+        ← Back to All Cases
+    </a>
+
+</div>
+{% endblock %}

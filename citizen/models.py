@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.conf import settings
 import datetime
@@ -9,6 +8,7 @@ class Complaint(models.Model):
         ("PENDING", "Pending"),
         ("INVESTIGATING", "Investigating"),
         ("RESOLVED", "Resolved"),
+        ("REJECTED","Rejected")
     ]
 
     CATEGORY_CHOICES = [
@@ -25,16 +25,23 @@ class Complaint(models.Model):
         related_name="complaints"
     )
 
+    # 🔥 NEW FIELD
+    assigned_officer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assigned_cases",
+        limit_choices_to={"role": "OFFICER"}  # only officers selectable
+    )
+
     case_id = models.CharField(max_length=20, unique=True)
     title = models.CharField(max_length=200)
     description = models.TextField()
     location = models.CharField(max_length=255, blank=True, null=True)
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES)
-
     proof = models.FileField(upload_to="complaint_proofs/", blank=True, null=True)
-
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="PENDING")
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):

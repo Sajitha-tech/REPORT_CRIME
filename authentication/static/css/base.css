@@ -7,6 +7,7 @@
     left: 0;
     right: 0;
     z-index: 1000;
+    height: 50px;
 
     border-bottom: 1px solid rgba(255, 0, 0, 0.25);
     box-shadow:
@@ -15,19 +16,20 @@
     
     backdrop-filter: blur(6px);
     transition: 0.3s ease;
-    height: 70px;
+   
     display: flex;
     align-items: center;
+
 }
 
 
 .content {
-    padding-top: 0;
+    padding-top: ;
     margin-top: 0;
 }
 /* Prevent content hiding */
 body {
-    padding-top: 90px;
+    padding-top: 60px;
 }
 
 /* ===== NAV CONTAINER ===== */
@@ -35,6 +37,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;  
 }
 
 /* ===== LOGO ===== */

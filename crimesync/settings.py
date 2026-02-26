@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'authentication',
     'citizen',
+    'adminpanel',
+    'officer'
 ]
 
 MIDDLEWARE = [

@@ -10,11 +10,21 @@
     <!-- Sidebar -->
     <div class="sidebar">
 
-        <ul>
-            <li class="active">Dashboard</li>
-            <li>My Reports</li>
-        </ul>
+   <ul class="sidebar-menu">
+    <li>
+        <a href="{% url 'citizen' %}"
+           class="sidebar-red-btn {% if not request.GET.view %}active{% endif %}">
+            Dashboard
+        </a>
+    </li>
 
+    <li>
+        <a href="{% url 'citizen' %}?view=reports"
+           class="sidebar-red-btn {% if request.GET.view == 'reports' %}active{% endif %}">
+            My Reports
+        </a>
+    </li>
+</ul>
         <div class="profile">
             <h4>{{ request.user.username }}</h4>
             <p>Citizen</p>
@@ -22,8 +32,30 @@
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
+   <div class="main-content">
+
+    {% if view == "reports" %}
+
+        <h2>My Reports</h2>
+<br><br>
+        {% for report in reports %}
+            <div class="report-card">
+                <h4>
+                    <a href="{% url 'report_detail' report.pk %}">
+                        {{ report.title }}
+                    </a>
+
+                </h4>
+                <br>
+            </div>
+        {% empty %}
+            <p>No reports filed yet.</p>
+        {% endfor %}
+
+    {% else %}
+
+        <!-- DEFAULT DASHBOARD VIEW -->
+
         <h1>Welcome, {{ request.user.username }}</h1>
         <p>Track your reports or file a new one.</p>
 
@@ -49,8 +81,8 @@
         </div>
 
         <h2>Your Recent Reports</h2>
-
-        {% for report in reports %}
+<br>
+        {% for report in reports|slice:":5" %}
         <div class="report-card">
             <h4>{{ report.title }}</h4>
             <p>Status: {{ report.status }}</p>
@@ -60,7 +92,9 @@
         <p>No reports filed yet.</p>
         {% endfor %}
 
-    </div>
+    {% endif %}
+
+</div>
 
 </div>
 

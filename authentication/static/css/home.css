@@ -110,4 +110,27 @@
                 align-items: center;
             }
         }
+/* ===== TOP LOGIN BUTTON ===== */
 
+.top-login {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+}
+
+.login-btn {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1px solid #020202;
+    color: #171616;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #ff1a1a;
+    border-color: #ff1a1a;
+    color: #ffffff;
+}
