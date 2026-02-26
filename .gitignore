@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+
+# Database
+db.sqlite3
+
+# Uploaded files
+media/
+
+# Environment variables
+.env
