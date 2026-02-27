@@ -1,0 +1,90 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/officer.css' %}">
+
+<div class="officer-layout">
+
+    <!-- SIDEBAR -->
+    <div class="officer-sidebar">
+        <h3>Dashboard</h3>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Assigned Cases</li>
+        </ul>
+
+        <div class="profile">
+            <p><strong>{{ request.user.username }}</strong></p>
+            <small>Officer</small>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="officer-main">
+
+        <h1>Officer Dashboard</h1>
+        <p class="subtitle">Manage your assigned investigations.</p>
+
+        <!-- STATS -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <h2>{{ total_assigned }}</h2>
+                <p>Total Assigned</p>
+            </div>
+
+            <div class="stat-card active">
+                <h2>{{ active_cases }}</h2>
+                <p>Active</p>
+            </div>
+
+            <div class="stat-card resolved">
+                <h2>{{ resolved_cases }}</h2>
+                <p>Resolved</p>
+            </div>
+        </div>
+
+        <!-- CASE LIST -->
+        <h2>Assigned Cases</h2>
+
+        {% for case in cases %}
+        <div class="case-card">
+
+            <div class="case-top">
+                <span class="case-id">{{ case.case_id }}</span>
+                <span class="badge {{ case.status|lower }}">
+                    {{ case.get_status_display }}
+                </span>
+            </div>
+
+            <h3>{{ case.title }}</h3>
+
+            <p class="description">
+                {{ case.description|truncatewords:20 }}
+            </p>
+
+            <div class="case-meta">
+                <div>
+                    <small>Reported on</small>
+                    <p>{{ case.created_at|date:"M d, Y" }}</p>
+                </div>
+
+                <div>
+                    <small>Category</small>
+                    <p class="category">{{ case.get_category_display }}</p>
+                </div>
+
+                <a href="{% url 'officer_case_detail' case.id %}" class="manage-btn">
+                    Manage Case
+                </a>
+            </div>
+
+        </div>
+        {% empty %}
+        <p>No assigned cases.</p>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
