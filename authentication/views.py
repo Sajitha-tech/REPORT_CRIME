@@ -24,7 +24,9 @@ def login(request):
         if form.is_valid():
             user = form.cleaned_data["user"]
 
-           
+            if user.role != role:
+                messages.error(request, f"You are not allowed to login as {role}.")
+                return redirect(f"/login/?role={role}")
 
             auth_login(request, user)
 
@@ -32,7 +34,7 @@ def login(request):
                 return redirect("citizen")
 
             elif user.role == "OFFICER":
-                return redirect("officer")  # create this
+                return redirect("officer_dashboard")  # create this
 
             elif user.role == "ADMIN":
                 return redirect("admin_dashboard")  # URL name

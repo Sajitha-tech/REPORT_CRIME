@@ -55,11 +55,16 @@ body {
 }
 
 /* ===== PROFILE SECTION ===== */
+/* ===== PROFILE SECTION CENTER ===== */
 .admin-profile {
     border-top: 1px solid rgba(255,255,255,0.1);
     padding-top: 20px;
-}
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* 👈 centers everything horizontally */
+    text-align: center;    /* 👈 centers text */
+}
 .profile-circle {
     width: 45px;
     height: 45px;
@@ -71,6 +76,7 @@ body {
     font-weight: bold;
     margin-bottom: 10px;
 }
+
 
 .admin-name {
     margin: 0;
@@ -487,4 +493,114 @@ body {
 .proof-image:hover {
     transform: scale(1.03);
     box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* ===== Officers Page ===== */
+
+.officers-container {
+    padding: 40px;
+    background: #f4f7fb;
+    min-height: 100vh;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #1c1c1c;
+}
+
+.officer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.officer-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.officer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.officer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.officer-header h3 {
+    font-size: 18px;
+    color: #0d1b2a;
+}
+
+.case-count {
+    background: linear-gradient(135deg, #3a86ff, #4895ef);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.officer-email {
+    font-size: 14px;
+    color: #555;
+    margin: 10px 0 15px;
+}
+
+.assigned-cases {
+    border-top: 1px solid #e6e6e6;
+    padding-top: 10px;
+}
+
+.case-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.case-id {
+    font-weight: 500;
+    color: #1c1c1c;
+}
+
+.no-cases {
+    font-size: 14px;
+    color: #999;
+}
+
+/* ===== Status Colors ===== */
+
+.status {
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status.pending {
+    background: #ffe0b2;
+    color: #e65100;
+}
+
+.status.investigating {
+    background: #bbdefb;
+    color: #0d47a1;
+}
+
+.status.resolved {
+    background: #c8e6c9;
+    color: #1b5e20;
+}
+
+.status.rejected {
+    background: #ffcdd2;
+    color: #b71c1c;
 }

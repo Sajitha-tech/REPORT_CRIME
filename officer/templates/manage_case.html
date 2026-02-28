@@ -1,0 +1,133 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
+
+<div class="officer-layout">
+
+    <!-- SIDEBAR -->
+    <div class="officer-sidebar">
+        <h3>Dashboard</h3>
+        <ul>
+            <li>
+                <a href="{% url 'officer_cases' %}">My Cases</a>
+            </li>
+        </ul>
+
+        <div class="profile">
+            <p><strong>{{ request.user.username }}</strong></p>
+            <small>Officer</small>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="officer-main">
+
+        <h1>Manage Case</h1>
+        <h2>{{ case.case_id }} - {{ case.title }}</h2>
+
+        <!-- CASE DETAILS CARD -->
+        <div class="case-card-box">
+
+            <div class="case-details">
+                <p><strong>Citizen:</strong> {{ case.user.username }}</p>
+                <p><strong>Category:</strong> {{ case.get_category_display }}</p>
+                <p><strong>Status:</strong> {{ case.get_status_display }}</p>
+                <p><strong>Description:</strong> {{ case.description }}</p>
+                <p><strong>Filed On:</strong> {{ case.created_at|date:"M d, Y H:i" }}</p>
+            </div>
+
+            <!-- EVIDENCE SECTION -->
+            <div class="evidence-box">
+    <h3>Submitted Evidence</h3>
+
+    {% if case.proof %}
+
+               <img src="{{ case.proof.url }}" class="evidence-img">
+
+    {% else %}
+        
+        <a href="{{ case.proof.url }}" target="_blank" class="download-btn">
+            View / Download Evidence
+        </a>
+    {% endif %}
+</div>
+
+    
+
+        <!-- INVESTIGATION FORM -->
+        <form method="POST" class="investigation-form">
+            {% csrf_token %}
+
+            <h4>Evidence Review</h4>
+            <select name="evidence_response"  id="evidence_response">
+                <option value="">Select Response</option>
+                <option value="Acceptable">Acceptable</option>
+                <option value="Not Sufficient">Not Sufficient</option>
+            </select>
+<!-- Hidden button -->
+<div id="clarification-btn" style="display:none; margin-top:10px;">
+    <button type="button" class="clarification-btn"
+        onclick="requestClarification()">
+        Request Clarification
+    </button>
+</div>
+
+
+<h4>Update Case Status</h4>
+            <select name="status">
+                <option value="">Select Status</option>
+                {% for key,value in case.STATUS_CHOICES %}
+                    <option value="{{ key }}">{{ value }}</option>
+                {% endfor %}
+            </select>
+
+            <h4>Officer Note</h4>
+            <textarea name="note" rows="3" placeholder="Document verification steps..."></textarea>
+
+            <h4>Case Progress Update</h4>
+            <textarea name="case_update" rows="3" placeholder="Post investigation progress..."></textarea>
+
+            <button type="submit">Submit Update</button>
+        </form>
+
+        <!-- ACTIVITY LOG -->
+        <div class="activity-log">
+            <h3>Activity Log</h3>
+
+            {% for log in logs %}
+                <div class="log-entry">
+                    <strong>{{ log.timestamp|date:"M d, Y H:i" }}</strong><br>
+                    <b>{{ log.get_action_type_display }}:</b>
+                    {{ log.message }}
+                </div>
+            {% empty %}
+                <p>No activity yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+    <div class="action-buttons">
+            <a href="{% url 'officer_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+</div>
+<script>
+    const evidenceSelect = document.getElementById("evidence_response");
+    const clarificationBtn = document.getElementById("clarification-btn");
+
+    evidenceSelect.addEventListener("change", function () {
+        if (this.value === "Not Sufficient") {
+            clarificationBtn.style.display = "block";
+        } else {
+            clarificationBtn.style.display = "none";
+        }
+    });
+
+    function requestClarification() {
+        window.location.href = "{% url 'request_clarification' case.id %}";
+    }
+</script>
+{% endblock %}

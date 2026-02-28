@@ -87,6 +87,16 @@
             <h4>{{ report.title }}</h4>
             <p>Status: {{ report.status }}</p>
             <p>Filed on: {{ report.created_at }}</p>
+
+            <div class="report-actions">
+        <a href="{% url 'update_complaint' report.pk %}" class="edit-btn">
+            Update
+        </a>
+
+        <a href="{% url 'track_case' report.pk %}" class="track-btn">
+            Track Case
+        </a>
+    </div>
         </div>
         {% empty %}
         <p>No reports filed yet.</p>

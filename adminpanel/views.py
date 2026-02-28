@@ -6,6 +6,7 @@ from citizen.models import Complaint
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
+from officer.models import CaseVerification
 
 @login_required
 def admin_dashboard(request):
@@ -60,25 +61,7 @@ def admin_dashboard(request):
                 )
 
                 # ===== SEND EMAIL TO CITIZEN =====
-                send_mail(
-                    subject=f"Case Update - {complaint.case_id}",
-                    message=f"""
-                Hello {complaint.user.username},
-
-                Your complaint has been assigned to an investigating officer.
-
-                Case ID: {complaint.case_id}
-                Status: Under Investigation
-
-                We will notify you when further updates occur.
-
-                CrimeSync System
-                """,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[complaint.user.email],
-                    fail_silently=False,
-                )
-
+               
         return redirect("admin_dashboard")
 
     # ===== Dashboard Data =====
@@ -133,4 +116,17 @@ def admin_case_detail(request, pk):
 
     return render(request, "admin_case_detail.html", {
         "case": case
+    })
+
+
+from django.shortcuts import render
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+def officer_list(request):
+    officers = User.objects.filter(role="OFFICER").prefetch_related("assigned_cases")
+
+    return render(request, "officer_list.html", {
+        "officers": officers
     })

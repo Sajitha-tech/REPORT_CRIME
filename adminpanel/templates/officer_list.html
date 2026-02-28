@@ -1,0 +1,45 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+<div class="officers-container">
+
+    <h2 class="page-title">Officers & Assigned Cases</h2>
+
+    <div class="officer-grid">
+        {% for officer in officers %}
+        <div class="officer-card">
+
+            <div class="officer-header">
+                <h3>{{ officer.get_full_name|default:officer.username }}</h3>
+                <span class="case-count">
+                    {{ officer.assigned_cases.count }} Cases
+                </span>
+            </div>
+
+            <p class="officer-email">{{ officer.email }}</p>
+
+            <div class="assigned-cases">
+                {% for case in officer.assigned_cases.all %}
+                    <div class="case-item">
+                        <span class="case-id">{{ case.case_id }}</span>
+                        <span class="status {{ case.status|lower }}">
+                            {{ case.get_status_display }}
+                        </span>
+                    </div>
+                {% empty %}
+                    <div class="no-cases">No cases assigned</div>
+                {% endfor %}
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+ <a href="{% url 'admin_dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+</div>
+   
+{% endblock %}

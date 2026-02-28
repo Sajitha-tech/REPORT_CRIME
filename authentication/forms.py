@@ -64,15 +64,20 @@ class BaseSignupForm(forms.ModelForm):
         return username
 
     def clean(self):
-        cleaned_data = super().clean()
+        cleaned_data = super().clean()   # ✅ THIS WAS MISSING ()
+
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
+        # ✅ Password length validation
+        if password and len(password) < 6:
+            raise forms.ValidationError("Password must be at least 6 characters long.")
+
+        # ✅ Password match validation
         if password and confirm_password and password != confirm_password:
             raise forms.ValidationError("Passwords do not match")
 
         return cleaned_data
-
 
 # =========================
 # CITIZEN SIGNUP

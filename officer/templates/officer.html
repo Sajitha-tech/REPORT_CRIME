@@ -2,18 +2,23 @@
 {% load static %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/officer.css' %}">
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
 
 <div class="officer-layout">
 
     <!-- SIDEBAR -->
     <div class="officer-sidebar">
-        <h3>Dashboard</h3>
-        <ul>
-            <li class="active">Dashboard</li>
-            <li>Assigned Cases</li>
-        </ul>
+<h3>DASHBOARD</h3>
+        <ul class="menu">
 
+    <li class="menu-item">
+        <a href="{% url 'officer_cases' %}" class="menu-link">
+            My Cases
+        </a>
+    </li>
+</ul>
+    
+          
         <div class="profile">
             <p><strong>{{ request.user.username }}</strong></p>
             <small>Officer</small>
@@ -45,44 +50,55 @@
         </div>
 
         <!-- CASE LIST -->
-        <h2>Assigned Cases</h2>
+       <h2>Assigned Cases</h2>
 
-        {% for case in cases %}
-        <div class="case-card">
+{% for case in cases %}
+<div class="case-card">
 
-            <div class="case-top">
-                <span class="case-id">{{ case.case_id }}</span>
-                <span class="badge {{ case.status|lower }}">
-                    {{ case.get_status_display }}
-                </span>
-            </div>
+    <div class="case-top">
+        <span class="case-id">{{ case.case_id }}</span>
 
-            <h3>{{ case.title }}</h3>
+        <!-- STATUS DROPDOWN -->
+        <form method="POST" action="{% url 'update_case_status' case.id %}">
+            {% csrf_token %}
+            <select name="status" class="status-dropdown" onchange="this.form.submit()">
+                {% for key,value in case.STATUS_CHOICES %}
+                    <option value="{{ key }}" {% if case.status == key %}selected{% endif %}>
+                        {{ value }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
 
-            <p class="description">
-                {{ case.description|truncatewords:20 }}
-            </p>
+    <h3>{{ case.title }}</h3>
 
-            <div class="case-meta">
-                <div>
-                    <small>Reported on</small>
-                    <p>{{ case.created_at|date:"M d, Y" }}</p>
-                </div>
+    <div class="case-meta">
 
-                <div>
-                    <small>Category</small>
-                    <p class="category">{{ case.get_category_display }}</p>
-                </div>
-
-                <a href="{% url 'officer_case_detail' case.id %}" class="manage-btn">
-                    Manage Case
-                </a>
-            </div>
-
+        <div>
+            <small>Citizen Name</small>
+            <p>{{ case.user.username }}</p>
         </div>
-        {% empty %}
-        <p>No assigned cases.</p>
-        {% endfor %}
+
+        <div>
+            <small>Citizen ID</small>
+            <p>
+                <a href="{% url 'officer_case_detail' case.id %}" class="citizen-link">
+                    {{ case.user.id }}
+                </a>
+            </p>
+        </div>
+
+        <a href="{% url 'manage_case' case.id %}" class="manage-btn">
+            Manage Case
+        </a>
+
+    </div>
+
+</div>
+{% empty %}
+<p>No assigned cases.</p>
+{% endfor %}
 
     </div>
 </div>

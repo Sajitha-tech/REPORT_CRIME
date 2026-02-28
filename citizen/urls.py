@@ -6,5 +6,6 @@ urlpatterns = [
     path("filecase/",file_case,name='filecase'),
      path('my-reports/', my_reports, name='my_reports'),
     path('report/<int:pk>/', report_detail, name='report_detail'),
-
+    path("complaint/<int:pk>/edit/",update_complaint, name="update_complaint"),
+    path("complaint/<int:pk>/track/", track_case, name="track_case"),
 ]

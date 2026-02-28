@@ -1,0 +1,31 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
+
+<h2>My Assigned Cases</h2>
+
+{% for case in cases %}
+<a href="{% url 'officer_case_detail' case.id %}" class="case-link">
+    <div class="case-card-simple">
+
+        <div class="case-id">
+            {{ case.case_id }}
+        </div>
+
+        <div class="case-title">
+            {{ case.title }}
+        </div>
+
+    </div>
+    
+</a>
+
+{% empty %}
+<p>No assigned cases.</p>
+{% endfor %}
+
+ <div class="action-buttons">
+            <a href="{% url 'officer_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>

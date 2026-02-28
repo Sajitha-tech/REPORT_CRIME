@@ -3,6 +3,7 @@
 from django.db import models
 from django.conf import settings
 from citizen.models import Complaint
+from authentication.models import User
 
 
 class CaseVerification(models.Model):
@@ -64,3 +65,27 @@ class CaseUpdate(models.Model):
 
     def __str__(self):
         return f"Update for {self.complaint.case_id}"
+from django.db import models
+from django.conf import settings
+from citizen.models import Complaint
+
+
+class CaseLog(models.Model):
+    ACTION_TYPES = [
+        ("NOTE", "Officer Note"),
+        ("STATUS", "Status Update"),
+        ("EVIDENCE", "Evidence Review"),
+        ("UPDATE", "Case Update"),
+    ]
+
+    case = models.ForeignKey(Complaint, on_delete=models.CASCADE)
+    officer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    action_type = models.CharField(max_length=20, choices=ACTION_TYPES)
+    message = models.TextField()
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-timestamp"]
+
+    def __str__(self):
+        return f"{self.case.case_id} - {self.action_type}"

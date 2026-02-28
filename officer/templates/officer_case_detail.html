@@ -1,0 +1,100 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
+
+<div class="officer-layout">
+
+    <!-- SIDEBAR -->
+    <div class="officer-sidebar">
+        <h3>Dashboard</h3>
+        <ul>
+            <li>
+                <a href="{% url 'officer_dashboard' %}">Dashboard</a>
+            </li>
+            <li class="active">
+                <a href="{% url 'officer_cases' %}">My Cases</a>
+            </li>
+        </ul>
+
+        <div class="profile">
+            <p><strong>{{ request.user.username }}</strong></p>
+            <small>Officer</small>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="officer-main">
+
+        <h1>Case Details</h1>
+        <p class="subtitle">Investigation overview and information</p>
+
+        <div class="case-detail-card">
+
+            <div class="detail-row">
+                <span>Case ID:</span>
+                <p>{{ case.case_id }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span>Title:</span>
+                <p>{{ case.title }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span>Description:</span>
+                <p>{{ case.description }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span>Category:</span>
+                <p>{{ case.get_category_display }}</p>
+            </div>
+
+            
+            <div class="detail-row">
+                <span>Status:</span>
+                <span class="badge {{ case.status|lower }}">
+                    {{ case.get_status_display }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span>Filed By:</span>
+                <p>{{ case.user.username }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span>Assigned Officer:</span>
+                <p>{{ case.assigned_officer.username }}</p>
+            </div>
+
+            <div class="detail-row">
+                <span>Reported On:</span>
+                <p>{{ case.created_at|date:"M d, Y H:i" }}</p>
+            </div>
+
+           {% if case.proof %}
+<div class="detail-row evidence-row">
+    <span>Evidence:</span>
+
+    <a href="{{ case.proof.url }}" target="_blank">
+        <img src="{{ case.proof.url }}" class="evidence-img">
+    </a>
+
+</div>
+{% endif %}
+
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'officer_cases' %}" class="back-btn">
+                ← Back to My Cases
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

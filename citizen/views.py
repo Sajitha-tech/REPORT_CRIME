@@ -49,3 +49,75 @@ def my_reports(request):
 def report_detail(request, pk):
     report = get_object_or_404(Complaint, pk=pk, user=request.user)
     return render(request, "report_detail.html", {"report": report})
+
+from django.core.mail import send_mail
+from django.conf import settings
+
+def update_complaint(request, pk):
+    complaint = get_object_or_404(Complaint, pk=pk, user=request.user)
+
+    if request.method == "POST":
+        form = ComplaintForm(request.POST, request.FILES, instance=complaint)
+
+        # Disable fields
+        form.fields["title"].disabled = True
+        form.fields["location"].disabled = True
+        form.fields["category"].disabled = True
+
+        if form.is_valid():
+            updated_complaint = form.save()
+
+            # 🔔 SEND EMAIL TO ASSIGNED OFFICER
+            officer = updated_complaint.assigned_officer
+
+            if officer and officer.email:
+
+                subject = f"Case Updated by Citizen - {updated_complaint.case_id}"
+
+                message = f"""
+                Dear Officer {officer.username},
+
+                The citizen has updated the case:
+
+                Case ID: {updated_complaint.case_id}
+                Title: {updated_complaint.title}
+
+                Please login to review the changes.
+
+                Regards,
+                Crime Portal System
+                """
+
+                send_mail(
+                    subject,
+                    message,
+                    settings.EMAIL_HOST_USER,
+                    [officer.email],
+                    fail_silently=False,
+                )
+
+            return redirect("citizen")
+
+    else:
+        form = ComplaintForm(instance=complaint)
+        form.fields["title"].disabled = True
+        form.fields["location"].disabled = True
+        form.fields["category"].disabled = True
+
+    return render(request, "filecase.html", {"form": form})
+
+from officer.models import CaseLog   # adjust app name if needed
+
+def track_case(request, pk):
+    complaint = get_object_or_404(
+        Complaint,
+        pk=pk,
+        user=request.user   # security: only owner can view
+    )
+
+    logs = CaseLog.objects.filter(case=complaint)
+
+    return render(request, "track_case.html", {
+        "complaint": complaint,
+        "logs": logs
+    })

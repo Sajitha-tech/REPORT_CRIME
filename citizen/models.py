@@ -43,6 +43,7 @@ class Complaint(models.Model):
     proof = models.FileField(upload_to="complaint_proofs/", blank=True, null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="PENDING")
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
         if not self.case_id:
