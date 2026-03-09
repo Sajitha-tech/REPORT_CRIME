@@ -1,0 +1,56 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/citizen.css' %}">
+
+<div class="citizen-edit-page">
+
+<div class="profile-card">
+
+<form method="POST">
+{% csrf_token %}
+
+<a href="{% url 'citizen_profile' %}" class="edit-btn">← Back</a>
+
+<div class="profile-header">
+
+<!-- Avatar -->
+<div class="profile-avatar">
+👤
+</div>
+
+<!-- Details -->
+<div class="profile-info">
+
+<h2>{{ user.username }}</h2>
+
+<p><strong>Email:</strong> {{ user.email }}</p>
+
+<p><strong>Phone:</strong> {{ user.phone }}</p>
+
+<p>
+<strong>Address:</strong><br>
+<input 
+type="text" 
+name="address" 
+value="{{ user.address }}" 
+class="form-input">
+</p>
+
+<button type="submit" class="save-btn">
+💾 Save Changes
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

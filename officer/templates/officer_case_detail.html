@@ -30,6 +30,7 @@
         <h1>Case Details</h1>
         <p class="subtitle">Investigation overview and information</p>
 
+        <!-- CASE DETAILS -->
         <div class="case-detail-card">
 
             <div class="detail-row">
@@ -52,7 +53,6 @@
                 <p>{{ case.get_category_display }}</p>
             </div>
 
-            
             <div class="detail-row">
                 <span>Status:</span>
                 <span class="badge {{ case.status|lower }}">
@@ -75,25 +75,96 @@
                 <p>{{ case.created_at|date:"M d, Y H:i" }}</p>
             </div>
 
-           {% if case.proof %}
-<div class="detail-row evidence-row">
-    <span>Evidence:</span>
+            {% if case.proof %}
+            <div class="detail-row evidence-row">
+                <span>Evidence:</span>
 
-    <a href="{{ case.proof.url }}" target="_blank">
-        <img src="{{ case.proof.url }}" class="evidence-img">
-    </a>
+                <a href="{{ case.proof.url }}" target="_blank">
+                    <img src="{{ case.proof.url }}" class="evidence-img">
+                </a>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+
+        <!-- CITIZEN UPDATES -->
+        {% if citizen_updates %}
+
+        <h2 class="section-title">Citizen Updates</h2>
+
+        {% for update in citizen_updates %}
+
+        <div class="update-card">
+
+            <strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+            {% if update.message %}
+            <p>{{ update.message }}</p>
+            {% endif %}
+
+            {% if update.proof %}
+            <a href="{{ update.proof.url }}" target="_blank">
+                <img src="{{ update.proof.url }}" class="evidence-img">
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+        <!-- OFFICER FINDINGS -->
+        {% if officer_updates %}
+
+        <h2 class="section-title">Officer Findings</h2>
+
+        {% for update in officer_updates %}
+
+        <div class="update-card">
+
+            <strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+            <p>{{ update.message }}</p>
+
+            {% if update.attachment %}
+            <a href="{{ update.attachment.url }}" target="_blank" class="download-btn">
+                View / Download File
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+<h2 class="section-title">Investigation Activity</h2>
+
+{% for log in logs %}
+
+<div class="update-card">
+
+<strong>{{ log.timestamp|date:"M d, Y H:i" }}</strong>
+
+<p>
+<b>{{ log.get_action_type_display }}</b> :
+{{ log.message }}
+</p>
 
 </div>
-{% endif %}
 
-        </div>
+{% empty %}
 
-        <div class="action-buttons">
-            <a href="{% url 'officer_cases' %}" class="back-btn">
-                ← Back to My Cases
-            </a>
-        </div>
+<p>No investigation activity yet.</p>
 
+{% endfor %}
+
+
+     
     </div>
 </div>
 

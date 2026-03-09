@@ -2,32 +2,152 @@
 {% load static %}
 
 {% block content %}
+
 <link rel="stylesheet" href="{% static 'css/citizen.css' %}">
 
 <div class="main-content">
 
-    <h2>{{ report.title }}</h2>
-<br>
-    <div class="report-card">
-        <p><strong>Status:</strong> {{ report.get_status_display }}</p>
-        <p><strong>Location:</strong> {{ report.location }}</p>
-        <p><strong>Category:</strong> {{ report.category }}</p>
-        <p><strong>Description:</strong></p>
-        <p>{{ report.description }}</p>
-        <p><strong>Filed on:</strong> {{ report.created_at }}</p>
 
-        {% if report.proof %}
-            <p><strong>Proof:</strong></p>
-            
-        <img src="{{ report.proof.url }}" 
-             alt="Proof Image" 
-             class="proof-image">
-        {% endif %}
-    </div>
 
-    <br>
-    <a href="{% url 'citizen' %}" class="file-btn">← Back to Dashboard</a>
+<br><br>
+
+<h2>{{ report.title }}</h2>
+
+<div class="report-card">
+
+<p><strong>Status:</strong> {{ report.get_status_display }}</p>
+
+<p><strong>Location:</strong> {{ report.location }}</p>
+
+<p><strong>Category:</strong> {{ report.get_category_display }}</p>
+
+<p><strong>Description:</strong></p>
+
+{% if latest_update and latest_update.message %}
+<p>{{ latest_update.message }}</p>
+{% else %}
+<p>{{ report.description }}</p>
+{% endif %}
+
+<p><strong>Filed on:</strong> {{ report.created_at|date:"M d, Y H:i" }}</p>
+
+{% if latest_update and latest_update.proof %}
+<p><strong>Proof:</strong></p>
+<img src="{{ latest_update.proof.url }}" class="proof-image">
+
+{% elif report.proof %}
+<p><strong>Proof:</strong></p>
+<img src="{{ report.proof.url }}" class="proof-image">
+{% endif %}
+
+{% if updates %}
+
+<h3 style="margin-top:30px;">Citizen Updates</h3>
+
+{% for update in updates %}
+
+<div class="log-card">
+
+<strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+{% if update.message %}
+<p>{{ update.message }}</p>
+{% endif %}
+
+{% if update.proof %}
+<img src="{{ update.proof.url }}" class="proof-image">
+{% endif %}
 
 </div>
+
+{% endfor %}
+
+{% endif %}
+</div>
+
+
+<div class="track-container">
+
+<div class="track-header">
+
+<h3>Tracking Case: {{ report.case_id }}</h3>
+
+<p>Status:
+<span class="status-badge status-{{ report.status }}">
+{{ report.get_status_display }}
+</span>
+</p>
+
+</div>
+{% if officer_updates %}
+
+<h3 style="margin-top:30px;">Officer Findings</h3>
+
+{% for finding in officer_updates %}
+
+<div class="log-card">
+
+<strong>{{ finding.created_at|date:"M d, Y H:i" }}</strong>
+
+<p>{{ finding.message }}</p>
+
+{% if finding.attachment %}
+<a href="{{ finding.attachment.url }}" target="_blank">
+Download Investigation File
+</a>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+
+<h3 style="margin-top:30px;">Officer Activity</h3>
+
+{% for log in logs %}
+
+<div class="log-card">
+
+<strong>{{ log.timestamp|date:"M d, Y H:i" }}</strong><br>
+
+<b>{{ log.get_action_type_display }}</b>
+
+<p>{{ log.message }}</p>
+
+</div>
+
+{% empty %}
+
+<p>No updates yet.</p>
+
+{% endfor %}
+
+
+
+<h3 style="margin-top:30px;">Add Update (Optional)</h3>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="form-group">
+{{ form.message }}
+</div>
+
+<div class="form-group">
+<label>Add Additional Proof</label>
+{{ form.proof }}
+</div>
+
+<button type="submit" class="edit-btn">
+Submit Update
+</button>
+
+</form>
+
+
+
 
 {% endblock %}

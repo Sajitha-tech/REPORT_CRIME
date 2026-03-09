@@ -1,0 +1,33 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+<div class="citizen-container">
+
+<h2 class="page-title">Citizens</h2>
+
+<div class="citizen-list">
+
+{% for citizen in citizens %}
+
+<a href="{% url 'citizen_detail' citizen.id %}" class="citizen-row">
+
+<div class="citizen-name">
+{{ citizen.username|upper }}
+</div>
+
+<span class="citizen-arrow">→</span>
+
+</a>
+
+{% endfor %}
+
+</div>
+<a href="{% url 'admin_dashboard' %}" class="back-btn">
+← Back to Dashboard
+</a>
+</div>
+
+{% endblock %}

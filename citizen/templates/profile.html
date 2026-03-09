@@ -1,0 +1,46 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/citizen.css' %}">
+
+<div class="citizen-profile-page">
+
+<div class="profile-card">
+
+    <!-- EDIT BUTTON -->
+    <a href="{% url 'edit_profile' %}" class="edit-btn">✏️ Edit</a>
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+            {% if user.role == "officer" %}
+                🧑🏻‍✈️
+            {% else %}
+                👤
+            {% endif %}
+        </div>
+
+        <div class="profile-details">
+            <h2>{{ user.username }}</h2>
+
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phone }}</p>
+
+            {% if user.role == "citizen" %}
+            <p><strong>Address:</strong> {{ user.address }}</p>
+            {% endif %}
+
+            {% if user.role == "officer" %}
+            <p><strong>Designation:</strong> {{ user.designation }}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -6,45 +6,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<link rel="icon" href="{% static 'favicon.ico' %}">
 </head>
 <body>
     
-<nav class="navbar">
-    <div class="nav-container">
-        
-        <!-- LEFT SIDE -->
-        <div class="logo">
-            CRIMESYNC
-        </div>
 
-        <!-- RIGHT SIDE -->
-     <ul class="nav-links">
+<nav class="navbar 
+{% if request.path == '/login/' or request.path == '/signup/' %}auth-navbar
+{% elif request.path|slice:':8' == '/officer' %}officer-navbar
+{% elif request.path|slice:':6' == '/admin' %}admin-navbar
+{% endif %}">
+<div class="nav-container">
 
-    {% if not user.is_authenticated %}
-        <!-- For Login & Signup -->
-        <li>
-            <a href="{% url 'home' %}">Home</a>
-        </li>
+<div class="logo">
+CRIMESYNC
+</div>
 
-    {% else %}
+<ul class="nav-links">
 
-        {% if request.path == '/citizen/file-case/' %}
-            <!-- File Case Page -->
-            <li>
-                <a href="{% url 'citizen' %}">Back</a>
-            </li>
-        {% endif %}
+{% if user.is_authenticated and request.path != '/login/' %}
 
-        <!-- Logged-in users -->
-        <li>
-            <a href="{% url 'logout' %}">Logout</a>
-        </li>
+{% if request.resolver_match.url_name not in 'citizen_dashboard officer_dashboard admin_dashboard home' %}
+<li>
+<a href="javascript:history.back()" class="back-link">← Back</a>
+</li>
+{% endif %}
+<li>
+<a href="{% url 'logout' %}">Logout</a>
+</li>
 
-    {% endif %}
+{% else %}
+
+<li>
+<a href="{% url 'home' %}">Home</a>
+</li>
+
+<li>
+<a href="{% url 'login' %}">Login</a>
+</li>
+
+<li>
+<a href="{% url 'signup' %}">Sign Up</a>
+</li>
+
+{% endif %}
 
 </ul>
-    </div>
+
+</div>
 </nav>
 <div class="content">
     {% block content %}

@@ -24,6 +24,12 @@
             My Reports
         </a>
     </li>
+    <li class="menu-item">
+        <a href="{% url 'citizen_profile' %}?view=reports"
+           class="sidebar-red-btn {% if request.GET.view == 'reports' %}active{% endif %}">
+            My profile
+        </a>
+    </li>
 </ul>
         <div class="profile">
             <h4>{{ request.user.username }}</h4>
@@ -35,9 +41,24 @@
    <div class="main-content">
 
     {% if view == "reports" %}
+<br><br><h2>My Reports</h2>
 
-        <h2>My Reports</h2>
-<br><br>
+<form method="GET" class="search-bar">
+
+    <input type="hidden" name="view" value="reports">
+
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search by title or category..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+</form>
+
+<br>
         {% for report in reports %}
             <div class="report-card">
                 <h4>
@@ -80,27 +101,25 @@
             </div>
         </div>
 
-        <h2>Your Recent Reports</h2>
-<br>
-        {% for report in reports|slice:":5" %}
-        <div class="report-card">
-            <h4>{{ report.title }}</h4>
-            <p>Status: {{ report.status }}</p>
-            <p>Filed on: {{ report.created_at }}</p>
+        <h1>Your Recent Reports</h1>
+<br>{% for report in reports|slice:":5" %}
+<div class="report-card">
 
-            <div class="report-actions">
-        <a href="{% url 'update_complaint' report.pk %}" class="edit-btn">
-            Update
+    <h4>
+        <a href="{% url 'report_detail' report.pk %}" class="report-link">
+            {{ report.title }}
         </a>
+    </h4>
 
-        <a href="{% url 'track_case' report.pk %}" class="track-btn">
-            Track Case
-        </a>
-    </div>
-        </div>
-        {% empty %}
-        <p>No reports filed yet.</p>
-        {% endfor %}
+    <p>Status: {{ report.get_status_display }}</p>
+    <p>Filed on: {{ report.created_at|date:"M d, Y H:i" }}</p>
+
+    
+
+</div>
+{% empty %}
+<p>No reports filed yet.</p>
+{% endfor %}
 
     {% endif %}
 

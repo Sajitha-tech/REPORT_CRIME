@@ -54,3 +54,24 @@ class Complaint(models.Model):
 
     def __str__(self):
         return self.case_id
+    
+class CitizenUpdate(models.Model):
+
+    complaint = models.ForeignKey(
+        Complaint,
+        on_delete=models.CASCADE,
+        related_name="citizen_updates"
+    )
+
+    message = models.TextField(blank=True, null=True)
+
+    proof = models.FileField(
+        upload_to="citizen_updates/",
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Update for {self.complaint.case_id}"

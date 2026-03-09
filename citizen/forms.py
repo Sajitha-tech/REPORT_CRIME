@@ -63,3 +63,18 @@ class ComplaintForm(forms.ModelForm):
                 )
 
         return file
+    
+from django import forms
+from .models import CitizenUpdate
+
+class CitizenUpdateForm(forms.ModelForm):
+
+    class Meta:
+        model = CitizenUpdate
+        fields = ["message", "proof"]
+
+        widgets = {
+            "message": forms.Textarea(attrs={
+                "placeholder": "Add additional details (optional)"
+            })
+        }

@@ -1,136 +1,438 @@
+/* ═══════════════════════════════════════════════
+   HOME.CSS — Landing Page   |   CrimeSync
+   Crime Management System — Professional theme
+   ═══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-
-   
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(rgba(240,242,245,0.6), rgba(240,242,245,0.7)),
-                        url("../images/crime2.png");
-            background-size: cover;
-            background-position: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .container {
-            text-align: center;
-            margin-top: 80px;
-        }
-
-        .logo {
-            width: 70px;
-            height: 70px;
-            background: #e5e7eb;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: auto;
-            font-size: 30px;
-        }
-
-        h1 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-top: 20px;
-            color: #a10909;
-        }
-
-        .subtitle {
-            margin-top: 15px;
-            font-size: 18px;
-            color: #0c0b0b;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cards {
-            margin-top: 60px;
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .card {
-            background: #fbf9f9;
-            width: 300px;
-            padding: 40px 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            transition: 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: #111827;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-        }
-
-        .card-icon {
-            width: 80px;
-            height: 80px;
-            margin: auto;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            margin-bottom: 20px;
-        }
-
-        .citizen { background: #dbeafe; color: #2563eb; }
-        .officer { background: #fef3c7; color: #d97706; }
-        .admin   { background: #fee2e2; color: #dc2626; }
-
-        .card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            font-size: 15px;
-            color: #6b7280;
-        }
-
-        @media(max-width: 900px){
-            .cards {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-/* ===== TOP LOGIN BUTTON ===== */
-
-.top-login {
-    position: absolute;
-    top: 25px;
-    right: 40px;
+:root {
+    --primary: #0c4a6e;
+    --primary-hover: #075985;
+    --primary-mid: #0e7490;
+    --primary-light: #e0f2fe;
+    --navy: #0f172a;
+    --navy-mid: #1e293b;
+    --danger: #b91c1c;
+    --danger-hover: #991b1b;
+    --surface: #ffffff;
+    --bg: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
 }
 
-.login-btn {
-    padding: 8px 18px;
-    background: transparent;
-    border: 1px solid #020202;
-    color: #171616;
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background:
+        linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.4)),
+        url("../images/crime2.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════ */
+/*  NAVBAR                                         */
+/* ══════════════════════════════════════════════ */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.3);
+}
+
+.nav-logo {
+    color: var(--surface);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1;
     text-decoration: none;
-    border-radius: 25px;
-    font-size: 14px;
-    transition: 0.3s ease;
+    transition: opacity 0.2s ease;
 }
 
-.login-btn:hover {
-    background: #ff1a1a;
-    border-color: #ff1a1a;
-    color: #ffffff;
+.nav-logo:hover {
+    opacity: 0.95;
 }
+
+/* Shield — professional accent */
+.nav-logo::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 30px;
+    background: var(--primary-mid);
+    clip-path: polygon(50% 0%, 100% 18%, 100% 60%, 50% 100%, 0% 60%, 0% 18%);
+    flex-shrink: 0;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(14, 116, 144, 0.4);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+    letter-spacing: 0.1px;
+}
+
+.nav-links a:hover {
+    color: var(--surface);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* Login CTA in nav — primary action */
+.nav-links li:last-child a {
+    background: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(12, 74, 110, 0.4);
+}
+
+.nav-links li:last-child a:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 6px 20px rgba(7, 89, 133, 0.45);
+}
+
+/* ══════════════════════════════════════════════ */
+/*  HERO                                            */
+/* ══════════════════════════════════════════════ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    margin-top: 68px;
+    max-width: 720px;
+    padding: 0 24px;
+}
+
+/* Eyebrow badge */
+.container::before {
+    content: 'National Crime Management System';
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(12, 74, 110, 0.25);
+    border: 1px solid rgba(14, 116, 144, 0.4);
+    border-radius: 20px;
+    padding: 8px 20px;
+    width: fit-content;
+    margin: 0 auto 22px;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: 58px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.75;
+    font-weight: 400;
+}
+
+/* ── HERO BUTTONS ────────────────────────────── */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--surface);
+    padding: 14px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 18px rgba(12, 74, 110, 0.4);
+    letter-spacing: 0.2px;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(7, 89, 133, 0.45);
+}
+
+.btn-secondary {
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    padding: 14px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    transition: all 0.18s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.75);
+    transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════════ */
+/*  LANDING SECTIONS                               */
+/* ══════════════════════════════════════════════ */
+.landing-section {
+    width: 100%;
+    padding: 90px 10%;
+    background: var(--surface);
+    text-align: center;
+}
+
+.landing-section.light {
+    background: var(--bg);
+}
+
+.landing-section h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.8px;
+    margin-bottom: 14px;
+}
+
+.landing-section h2::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 4px;
+    margin: 14px auto 0;
+}
+
+.landing-section p {
+    max-width: 700px;
+    margin: 22px auto 0;
+    font-size: 16.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* ── ABOUT / SERVICES SECTIONS ───────────────── */
+.about-section {
+    padding: 80px 20% 900px;
+    text-align: center;
+    background: #fff;
+}
+
+#services {
+    background: var(--bg);
+    padding: 90px 10%;
+}
+
+#about {
+    padding-bottom: 60px;
+    background: var(--surface);
+}
+
+/* ── STATS ───────────────────────────────────── */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    text-align: center;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+}
+
+.stat-box h3 {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.stat-box p {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+/* ── SERVICE CARDS ───────────────────────────── */
+.service-grid {
+    margin: 52px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 900px;
+}
+
+.service-card {
+    background: var(--surface);
+    padding: 36px 30px;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s, background-color 0.22s ease;
+    text-align: left;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+}
+
+.service-card p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(12, 74, 110, 0.12);
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* ── RULE CARDS ──────────────────────────────── */
+.rules-grid {
+    margin: 52px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 900px;
+}
+
+.rule-card {
+    background: #fef2f2;
+    padding: 26px 28px;
+    border-radius: 14px;
+    border: 1.5px solid #fecaca;
+    border-left: 5px solid var(--danger);
+    box-shadow: 0 2px 8px rgba(185, 28, 28, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rule-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 8px;
+}
+
+.rule-card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.rule-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.08);
+}
+
+/* ── FOOTER ──────────────────────────────────── */
+.footer {
+    text-align: center;
+    padding: 28px;
+    background: var(--navy);
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 24px;
+    }
+
+    h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .service-grid,
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 36px;
+    }
+
+    .nav-links {
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+

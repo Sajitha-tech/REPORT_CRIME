@@ -1,26 +1,39 @@
 
 from django.shortcuts import render,redirect,get_object_or_404
-from django.contrib.auth import login as auth_login
+from django.contrib.auth import login 
 from django.contrib import messages
 from .models import *
 from .forms import ComplaintForm
+from django.utils import timezone
+from .forms import CitizenUpdateForm
 # Create your views here.
 
 def citizen(request):
     user = request.user
+    view = request.GET.get("view")
+    search = request.GET.get("search")
 
     reports = Complaint.objects.filter(user=user)
+
+    # 🔍 SEARCH FILTER
+    if search:
+        reports = reports.filter(
+            title__icontains=search
+        ) | reports.filter(
+            category__icontains=search
+        )
 
     total_reports = reports.count()
     active_reports = reports.filter(status="INVESTIGATING").count()
     resolved_reports = reports.filter(status="RESOLVED").count()
-    view = request.GET.get("view")
+
     context = {
         "total_reports": total_reports,
         "active_reports": active_reports,
         "resolved_reports": resolved_reports,
-        "reports": reports.order_by("-created_at")[:5],
-         "view": view,
+        "reports": reports.order_by("-created_at"),
+        "view": view,
+        "search": search
     }
 
     return render(request, "citizen.html", context)
@@ -38,7 +51,10 @@ def file_case(request):
     else:
         form = ComplaintForm()
 
-    return render(request, "filecase.html", {"form": form})
+    return render(request, "filecase.html", {
+        "form": form,
+        "now": timezone.now()
+    })
 
 def my_reports(request):
     reports = Complaint.objects.filter(user=request.user).order_by('-created_at')
@@ -46,9 +62,52 @@ def my_reports(request):
 
 
 
+from officer.models import CaseLog, CaseUpdate
+from citizen.models import Complaint, CitizenUpdate
+from django.shortcuts import render, get_object_or_404, redirect
+
+
 def report_detail(request, pk):
+
     report = get_object_or_404(Complaint, pk=pk, user=request.user)
-    return render(request, "report_detail.html", {"report": report})
+
+    # Officer activity logs
+    logs = CaseLog.objects.filter(case=report).order_by("-timestamp")
+
+    # Citizen updates
+    updates = CitizenUpdate.objects.filter(
+        complaint=report
+    ).order_by("-created_at")
+
+    latest_update = updates.first()
+
+    officer_updates = CaseUpdate.objects.filter(
+        complaint=report
+    ).order_by("-created_at")
+
+    if request.method == "POST":
+        form = CitizenUpdateForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            update = form.save(commit=False)
+            update.complaint = report
+            update.save()
+
+            return redirect("report_detail", pk=report.pk)
+
+    else:
+        form = CitizenUpdateForm()
+
+    context = {
+        "report": report,
+        "logs": logs,
+        "form": form,
+        "updates": updates,
+        "latest_update": latest_update,
+        "officer_updates": officer_updates   
+    }
+
+    return render(request, "report_detail.html", context)
 
 from django.core.mail import send_mail
 from django.conf import settings
@@ -106,7 +165,7 @@ def update_complaint(request, pk):
 
     return render(request, "filecase.html", {"form": form})
 
-from officer.models import CaseLog   # adjust app name if needed
+from officer.models import CaseLog  
 
 def track_case(request, pk):
     complaint = get_object_or_404(
@@ -121,3 +180,22 @@ def track_case(request, pk):
         "complaint": complaint,
         "logs": logs
     })
+
+def citizen_profile(request):
+    user = request.user
+
+    context = {
+        "user": user
+    }
+
+    return render(request, "profile.html", context)
+
+def edit_profile(request):
+    user = request.user
+
+    if request.method == "POST":
+        user.address = request.POST.get("address")
+        user.save()
+        return redirect("citizen_profile")
+
+    return render(request, "edit_profile.html", {"user": user})

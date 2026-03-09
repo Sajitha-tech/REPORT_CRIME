@@ -1,0 +1,58 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<div class="citizen-detail-page">
+
+<div class="citizen-profile-card">
+<h2>{{ citizen.username }}</h2>
+
+<div class="citizen-info">
+
+<div class="info-box">
+<label>Email</label>
+<p>{{ citizen.email }}</p>
+</div>
+
+<div class="info-box">
+<label>Phone</label>
+<p>{{ citizen.phone }}</p>
+</div>
+
+<div class="info-box">
+<label>Address</label>
+<p>{{ citizen.address }}</p>
+</div>
+
+</div>
+</div>
+
+<h3 class="case-section-title">Cases Filed</h3>
+
+<div class="cases-container">
+
+{% for case in cases %}
+<a href="{% url 'admin_case_detail' case.id %}" class="case-card">
+
+<strong>{{ case.case_id }}</strong>
+
+<p>{{ case.title }}</p>
+
+<span class="status {{ case.status|lower }}">
+{{ case.get_status_display }}
+</span>
+
+</a>
+{% empty %}
+
+<div class="no-cases">
+No cases filed
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+{% endblock%}

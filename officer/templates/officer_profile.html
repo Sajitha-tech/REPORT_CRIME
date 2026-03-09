@@ -1,0 +1,45 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
+
+<div class="officer-profile-bg">
+
+<div class="officer-main">
+
+<div class="profile-card">
+
+<div class="profile-header">
+
+<div class="profile-avatar">
+🧑🏻‍✈️
+</div>
+
+<div class="profile-info">
+
+<h2>{{ user.username }}</h2>
+
+<p><strong>Email:</strong> {{ user.email }}</p>
+<p><strong>Phone:</strong> {{ user.phone }}</p>
+
+{% if user.designation %}
+<p><strong>Designation:</strong> {{ user.designation }}</p>
+{% endif %}
+
+</div>
+
+<a href="{% url 'officer_edit_profile' %}" class="edit-btn">
+✏ Edit Profile
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

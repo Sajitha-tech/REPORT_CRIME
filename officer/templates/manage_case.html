@@ -54,10 +54,33 @@
     {% endif %}
 </div>
 
+{% if citizen_updates %}
+<h3>Citizen Updates</h3>
+
+    {% for update in citizen_updates %}
+
+        <div class="update-card">
+
+            <strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+            {% if update.message %}
+                <p>{{ update.message }}</p>
+            {% endif %}
+
+            {% if update.proof %}
+                <img src="{{ update.proof.url }}" class="evidence-img">
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+
+{% endif %}
     
 
         <!-- INVESTIGATION FORM -->
-        <form method="POST" class="investigation-form">
+     <form method="POST" enctype="multipart/form-data" class="investigation-form">
             {% csrf_token %}
 
             <h4>Evidence Review</h4>
@@ -88,7 +111,12 @@
 
             <h4>Case Progress Update</h4>
             <textarea name="case_update" rows="3" placeholder="Post investigation progress..."></textarea>
+              <h4>Upload Investigation Finding</h4>
 
+<textarea name="finding_message" rows="3"
+placeholder="Describe investigation findings..."></textarea>
+
+<input type="file" name="finding_file">
             <button type="submit">Submit Update</button>
         </form>
 
@@ -106,13 +134,33 @@
                 <p>No activity yet.</p>
             {% endfor %}
         </div>
+{% if officer_updates %}
 
+<h3>Officer Findings</h3>
+
+{% for update in officer_updates %}
+
+<div class="log-entry">
+
+<strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+{% if update.message %}
+<p>{{ update.message }}</p>
+{% endif %}
+
+{% if update.attachment %}
+<a href="{{ update.attachment.url }}" target="_blank">
+Download Investigation File
+</a>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
     </div>
-    <div class="action-buttons">
-            <a href="{% url 'officer_dashboard' %}" class="back-btn">
-                ← Back to Dashboard
-            </a>
-        </div>
+  
 </div>
 <script>
     const evidenceSelect = document.getElementById("evidence_response");

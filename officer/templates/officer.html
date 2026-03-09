@@ -16,6 +16,12 @@
             My Cases
         </a>
     </li>
+
+    <li class="menu-item">
+        <a href="{% url 'officer_profile' %}" class="menu-link">
+            My Profile
+        </a>
+    </li>
 </ul>
     
           
@@ -81,11 +87,15 @@
         </div>
 
         <div>
-            <small>Citizen ID</small>
+            
             <p>
-                <a href="{% url 'officer_case_detail' case.id %}" class="citizen-link">
-                    {{ case.user.id }}
-                </a>
+                  {% if case.user.email %}
+    <p><strong>Email:</strong> {{ case.user.email }}</p>
+    {% endif %}
+
+    {% if case.user.phone %}
+    <p><strong>Phone:</strong> {{ case.user.phone }}</p>
+    {% endif %}
             </p>
         </div>
 

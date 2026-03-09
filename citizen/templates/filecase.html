@@ -9,12 +9,7 @@
 
     <div class="form-container">
 
-        <div class="form-top">
-            <a href="{% url 'citizen' %}" class="top-btn">
-                ← Back
-            </a>
-        </div>
-
+       
         <h2>File New Case</h2>
 
         <form method="POST" enctype="multipart/form-data">
@@ -36,8 +31,12 @@
                 {{ form.location }}
                 {{ form.location.errors }}
             </div>
-
+             
             <div class="form-group">
+                <input type="text" value="{{ now|date:'d M Y' }}" readonly>
+            </div>
+
+             <div class="form-group">
                 {{ form.category }}
                 {{ form.category.errors }}
             </div>

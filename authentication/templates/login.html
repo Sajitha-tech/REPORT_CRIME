@@ -30,7 +30,7 @@
   <form method="POST">
     {% csrf_token %}
 
-    {{ form.non_field_errors }}
+  
 
     <div class="form-group">
         {{ form.username.label_tag }}
@@ -52,7 +52,7 @@
 
     <div class="signup-link">
         Don't have an account?
-        <a href="{% url 'signup' %}?role={{ role }}">Sign up</a>
+        <a href="{% url 'signup' %}">Sign up</a>
     </div>
 
 </form>

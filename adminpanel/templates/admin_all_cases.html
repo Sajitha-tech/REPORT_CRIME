@@ -4,53 +4,69 @@
 {% block content %}
 
 <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
 <div class="all-cases-container">
 
     <h2 class="all-cases-title">All Cases</h2>
 
-    <div class="case-table-wrapper">
-        <table class="all-case-table">
-            <thead>
-                <tr>
-                    <th>Case ID</th>
-                    <th>Title</th>
-                    <th>Status</th>
-                    <th>Assigned Officer</th>
-                </tr>
-            </thead>
+   <div class="case-table-wrapper">
 
-            <tbody>
-                {% for case in cases %}
-                <tr>
+<table class="cases-table">
 
-                    <td>
-                        <a href="{% url 'admin_case_detail' case.id %}"
-                           class="case-link">
-                            {{ case.case_id }}
-                        </a>
-                    </td>
+<thead>
+<tr>
+<th>Case ID</th>
+<th>Title</th>
+<th>Status</th>
+<th>Assigned Officer</th>
+</tr>
+</thead>
 
-                    <td>{{ case.title }}</td>
+<tbody>
 
-                    <td>
-                        <span class="status-badge status-{{ case.status|lower }}">
-                            {{ case.get_status_display }}
-                        </span>
-                    </td>
+{% for case in cases %}
+<tr>
 
-                    <td>
-                        {% if case.assigned_officer %}
-                            {{ case.assigned_officer.username }}
-                        {% else %}
-                            Not Assigned
-                        {% endif %}
-                    </td>
+<td>
+<a href="{% url 'admin_case_detail' case.id %}" class="case-id">
+{{ case.case_id }}
+</a>
+</td>
 
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<td class="case-title">
+{{ case.title }}
+</td>
+
+<td>
+<span class="status-badge status-{{ case.status|lower }}">
+{{ case.get_status_display }}
+</span>
+</td>
+
+<td>
+
+{% if case.assigned_officer %}
+
+<a href="{% url 'officer_detail' case.assigned_officer.id %}" class="officer-chip">
+{{ case.assigned_officer.username }}
+</a>
+
+{% else %}
+
+<span class="unassigned">Not Assigned</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
 
     <a href="{% url 'admin_dashboard' %}" class="back-btn">
         ← Back to Dashboard

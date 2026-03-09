@@ -3,7 +3,7 @@
 <head>
     <title>Signup - CrimeSync</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/auth.css' %}">
@@ -13,38 +13,64 @@
 
 {% include 'basenav.html' %}
 
-{% if messages %}
-    {% for message in messages %}
-        <p style="color:red; text-align:center;">{{ message }}</p>
-    {% endfor %}
-{% endif %}
 <div class="auth-container">
-  
 
-        <h2>Create {{ role|title }} Account</h2>
+{% if not role %}
 
-        <form method="POST">
-            {% csrf_token %}
+    <h2>Select Account Type</h2>
 
-            {{ form.non_field_errors }}
+    <div class="role-cards">
 
-            {% for field in form %}
-                <div class="form-group">
-                    {{ field.label_tag }}
-                    {{ field }}
-                    {{ field.errors }}
-                </div>
-            {% endfor %}
+    <a href="{% url 'signup' %}?role=CITIZEN" class="role-card">
+        <div class="role-icon citizen">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <h3>Citizen</h3>
+    </a>
 
-            <button type="submit"  class="auth-btn">Sign Up</button>
-        </form>
+    <a href="{% url 'signup' %}?role=OFFICER" class="role-card">
+        <div class="role-icon officer">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3>Officer</h3>
+    </a>
 
-        <p>
-            Already have an account?
-            <a href="{% url 'login' %}?role={{ role }}">Login here</a>
-        </p>
-
-    
 </div>
+
+{% else %}
+
+    <h2>Create {{ role|title }} Account</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:red; text-align:center;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="auth-btn">Sign Up</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+{% endif %}
+
+</div>
+
 </body>
 </html>

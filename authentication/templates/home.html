@@ -4,42 +4,162 @@
     <meta charset="UTF-8">
     <title>CrimeSync</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-   {% load static %}
-  
+    {% load static %}
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
 </head>
+
 <body class="home-body">
-<div class="top-login">
-    <a href="{% url 'login' %}?role=ADMIN" class="login-btn">Login</a>
-</div>
-<div class="container">
-    
 
-    <h1>CrimeSync</h1>
-    <p class="subtitle">
-       <b> Secure Case Management & Reporting System. Please select your role to access the portal.</b>
-    </p>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-logo">CrimeSync</div>
 
-    <div class="cards">
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#rules">Rules & Punishments</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+    </ul>
+</nav>
 
-         <a href="{% url 'login' %}?role=CITIZEN" class="card">
-            <div class="card-icon citizen">👤</div>
-            <h3>Citizen Portal</h3>
-            <p>File reports and track case status</p>
-        </a>
 
-        <a href="{% url 'login' %}?role=OFFICER" class="card">
-            <div class="card-icon officer">⚖️</div>
-            <h3>Officer Portal</h3>
-            <p>Manage assigned cases and investigations</p>
-        </a>
+<!-- ===== HERO / HOME SECTION ===== -->
+<section class="hero">
 
-       
+    <div class="container">
+
+        <h1>CrimeSync</h1>
+
+        <p class="subtitle">
+            Secure Case Management & Reporting System.  
+            Report crimes, track investigations, and assist law enforcement
+            through a transparent digital platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn-primary">Learn More</a>
+            <a href="{% url 'login' %}" class="btn-secondary">Report Crime</a>
+        </div>
 
     </div>
-</div>
+
+</section>
+
+
+
+
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="landing-section">
+<br><br><br>
+    <!-- Stats -->
+    <div class="stats">
+
+        <div class="stat-box">
+            <h3>24/7</h3>
+            <p>Crime Reporting</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>100%</h3>
+            <p>Secure Platform</p>
+        </div>
+
+       
+        <div class="stat-box">
+            <h3>Fast</h3>
+            <p>Case Tracking</p>
+        </div>
+
+    </div>
+<br>
+    <!-- About text -->
+    <h2>About CrimeSync</h2>
+
+    <p>
+        CrimeSync is a secure digital platform designed to simplify crime reporting 
+        and case management. Citizens can report crimes easily, officers can track 
+        investigations efficiently, and administrators can manage the entire system 
+        with transparency and accountability.
+    </p>
+<br><br><br>
+</section>
+
+
+<!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="landing-section light">
+
+    <h2>Our Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <h3>Crime Reporting</h3>
+            <p>Citizens can securely report crimes online with evidence and location details.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Case Tracking</h3>
+            <p>Track investigation status and updates in real time.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Officer Management</h3>
+            <p>Assign officers and manage cases efficiently.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Secure Evidence Storage</h3>
+            <p>Upload and store case evidence with secure access.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===== RULES & PUNISHMENTS ===== -->
+<section id="rules" class="landing-section">
+
+    <h2>Rules & Punishments</h2>
+
+    <div class="rules-grid">
+
+        <div class="rule-card">
+            <h4>Cyber Crime</h4>
+            <p>Punishment: Up to 3 years imprisonment or fine depending on severity.</p>
+        </div>
+
+        <div class="rule-card">
+            <h4>Theft</h4>
+            <p>Punishment: Up to 7 years imprisonment and fine.</p>
+        </div>
+
+        <div class="rule-card">
+            <h4>Fraud</h4>
+            <p>Punishment: Up to 10 years imprisonment and heavy penalties.</p>
+        </div>
+
+        <div class="rule-card">
+            <h4>Harassment</h4>
+            <p>Punishment: Legal action with imprisonment or financial penalty.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+
+    <p>© 2026 CrimeSync | Secure Crime Management System</p>
+
+</footer>
 
 </body>
 </html>

@@ -15,37 +15,44 @@ from django.http import HttpResponseForbidden
 from django.shortcuts import redirect, render
 from django.contrib.auth import login as auth_login
 
+from django.contrib.auth import login as auth_login
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .forms import LoginForm
+
+
 def login(request):
-    role = request.GET.get("role", "CITIZEN")
 
     if request.method == "POST":
         form = LoginForm(request.POST)
 
         if form.is_valid():
-            user = form.cleaned_data["user"]
+            user = form.cleaned_data.get("user")
 
-            if user.role != role:
-                messages.error(request, f"You are not allowed to login as {role}.")
-                return redirect(f"/login/?role={role}")
+            if user is not None:
+                auth_login(request, user)
 
-            auth_login(request, user)
+                # Redirect based on role
+                if user.role == "CITIZEN":
+                    return redirect("citizen")
 
-            if user.role == "CITIZEN":
-                return redirect("citizen")
+                elif user.role == "OFFICER":
+                    return redirect("officer_dashboard")
 
-            elif user.role == "OFFICER":
-                return redirect("officer_dashboard")  # create this
+                elif user.role == "ADMIN":
+                    return redirect("admin_dashboard")
 
-            elif user.role == "ADMIN":
-                return redirect("admin_dashboard")  # URL name
+                else:
+                    messages.error(request, "Invalid user role.")
+                    return redirect("login")
+
+        else:
+            messages.error(request, "Invalid username or password.")
 
     else:
         form = LoginForm()
 
-    return render(request, "login.html", {
-        "form": form,
-        "role": role
-    })
+    return render(request, "login.html", {"form": form})
 
 def logout(request):
     auth.logout(request)
@@ -57,11 +64,16 @@ def logout(request):
 def signup(request):
     role = request.GET.get("role")
 
+    # If no role selected → show role selection page
+    if not role:
+        return render(request, "signup.html")
+
+    # Choose form based on role
     if role == "OFFICER":
         form_class = OfficerSignupForm
     else:
-        form_class = CitizenSignupForm
         role = "CITIZEN"
+        form_class = CitizenSignupForm
 
     if request.method == "POST":
         form = form_class(request.POST)
@@ -81,8 +93,6 @@ def signup(request):
         "form": form,
         "role": role
     })
-
-
 
 
 User = get_user_model()
@@ -160,3 +170,6 @@ def reset_password(request):
         return redirect("login")
 
     return render(request, "reset_password.html")
+
+
+

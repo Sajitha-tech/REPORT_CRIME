@@ -2,11 +2,11 @@ from django.db.models import Count
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
 from authentication.models import User
-from citizen.models import Complaint
+from citizen.models import Complaint,CitizenUpdate
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
-from officer.models import CaseVerification
+from officer.models import CaseUpdate,CaseLog
 
 @login_required
 def admin_dashboard(request):
@@ -106,18 +106,31 @@ def all_cases(request):
     })
 
 
-@login_required
 def admin_case_detail(request, pk):
 
     if request.user.role != "ADMIN":
-        return HttpResponseForbidden("Not authorized")
+        return HttpResponseForbidden()
 
     case = get_object_or_404(Complaint, pk=pk)
 
-    return render(request, "admin_case_detail.html", {
-        "case": case
-    })
+    citizen_updates = CitizenUpdate.objects.filter(
+        complaint=case
+    ).order_by("-created_at")
 
+    officer_updates = CaseUpdate.objects.filter(
+        complaint=case
+    ).order_by("-created_at")
+
+    logs = CaseLog.objects.filter(
+        case=case
+    ).order_by("-timestamp")
+
+    return render(request,"admin_case_detail.html",{
+        "case":case,
+        "citizen_updates":citizen_updates,
+        "officer_updates":officer_updates,
+        "logs":logs
+    })
 
 from django.shortcuts import render
 from django.contrib.auth import get_user_model
@@ -129,4 +142,41 @@ def officer_list(request):
 
     return render(request, "officer_list.html", {
         "officers": officers
+    })
+
+@login_required
+def citizen_list(request):
+
+    if request.user.role != "ADMIN":
+        return HttpResponseForbidden("Not authorized")
+
+    citizens = User.objects.filter(role="CITIZEN").prefetch_related("complaints")
+
+    return render(request, "citizen_list.html", {
+        "citizens": citizens
+    })
+
+@login_required
+def citizen_detail(request,id):
+
+    citizen = get_object_or_404(User,id=id,role="CITIZEN")
+
+    cases = Complaint.objects.filter(user=citizen)
+
+    return render(request,"citizen_detail.html",{
+        "citizen":citizen,
+        "cases":cases
+    })
+
+
+@login_required
+def officer_detail(request,id):
+
+    officer = get_object_or_404(User,id=id,role="OFFICER")
+
+    cases = Complaint.objects.filter(assigned_officer=officer)
+
+    return render(request,"officer_details.html",{
+        "officer":officer,
+        "cases":cases
     })

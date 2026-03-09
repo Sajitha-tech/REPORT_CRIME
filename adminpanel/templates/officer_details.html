@@ -1,0 +1,71 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+<div class="officer-page">
+
+<div class="officer-card">
+
+<div class="officer-header">
+<h2>{{ officer.username }}</h2>
+<span class="designation">{{ officer.designation }}</span>
+</div>
+
+<div class="officer-info">
+
+<div class="info-box">
+<label>Email</label>
+<p>{{ officer.email }}</p>
+</div>
+
+<div class="info-box">
+<label>Phone</label>
+<p>{{ officer.phone }}</p>
+</div>
+
+</div>
+
+</div>
+
+
+{% if cases %}
+
+<h3 class="section-title">Assigned Cases</h3>
+
+<div class="cases-grid">
+
+{% for case in cases %}
+
+<a href="{% url 'admin_case_detail' case.id %}" class="case-card">
+
+<div class="case-top">
+
+<strong>{{ case.case_id }}</strong>
+
+<span class="status {{ case.status|lower }}">
+{{ case.get_status_display }}
+</span>
+
+</div>
+
+<p class="case-title">{{ case.title }}</p>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="no-cases">
+No cases assigned to this officer.
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

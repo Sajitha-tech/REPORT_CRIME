@@ -2,52 +2,158 @@
 {% load static %}
 
 {% block content %}
-    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
-<div class="case-details">
 
-    <h2>Case Details</h2>
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<div class="case-details-page">
 
-    <div class="case-info">
-        <strong>Case ID:</strong>
-        <span>{{ case.case_id }}</span>
+<h2 class="page-title">Case Details</h2>
 
-        <strong>Title:</strong>
-        <span>{{ case.title }}</span>
+<!-- CASE INFO CARD -->
+<div class="card case-info-card">
 
-        <strong>Description:</strong>
-        <span>{{ case.description }}</span>
+<h3>Case Information</h3>
 
-        <strong>Category:</strong>
-        <span>{{ case.get_category_display }}</span>
+<div class="case-grid">
 
-        <strong>Status:</strong>
+<div class="info-item">
+<label>Case ID</label>
+<span>{{ case.case_id }}</span>
+</div>
+
+<div class="info-item">
+<label>Title</label>
+<span>{{ case.title }}</span>
+</div>
+
+<div class="info-item full">
+<label>Description</label>
+<span>{{ case.description }}</span>
+</div>
+
+<div class="info-item">
+<label>Category</label>
+<span>{{ case.get_category_display }}</span>
+</div>
+
+<div class="info-item">
+<label>Status</label>
 <span class="case-status {{ case.status|lower }}">
-    {{ case.get_status_display }}
+{{ case.get_status_display }}
 </span>
+</div>
 
-        <strong>Filed By:</strong>
-        <span>{{ case.user.username }}</span>
+<div class="info-item">
+<label>Filed By</label>
+<a href="{% url 'citizen_detail' case.user.id %}" class="profile-link">
+{{ case.user.username }}
+</a>
+</div>
 
-        <strong>Assigned Officer:</strong>
-        <span>
-            {% if case.assigned_officer %}
-                {{ case.assigned_officer.username }}
-            {% else %}
-                Not Assigned
-            {% endif %}
-        </span>
-    </div>
+<div class="info-item">
+<label>Assigned Officer</label>
 
-    {% if case.proof %}
-        <img src="{{ case.proof.url }}" 
-             alt="Proof Image" 
-             class="proof-image">
-    {% endif %}
-
-    <br><br>
-    <a href="{% url 'admin_all_cases' %}" class="back-btn">
-        ← Back to All Cases
-    </a>
+{% if case.assigned_officer %}
+<a href="{% url 'officer_detail' case.assigned_officer.id %}" class="profile-link">
+{{ case.assigned_officer.username }}
+</a>
+{% else %}
+<span class="unassigned">Not Assigned</span>
+{% endif %}
 
 </div>
+
+</div>
+</div>
+
+
+{% if case.proof %}
+<div class="card evidence-card">
+
+<h3>Evidence</h3>
+
+<img src="{{ case.proof.url }}" class="proof-image">
+
+</div>
+{% endif %}
+
+
+{% if citizen_updates %}
+<div class="card">
+
+<h3>Citizen Updates</h3>
+
+{% for update in citizen_updates %}
+
+<div class="update-card">
+
+<strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+<p>{{ update.message }}</p>
+
+{% if update.proof %}
+<a href="{{ update.proof.url }}">View Evidence</a>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+{% endif %}
+
+
+{% if officer_updates %}
+<div class="card">
+
+<h3>Officer Findings</h3>
+
+{% for update in officer_updates %}
+
+<div class="update-card">
+
+<strong>{{ update.created_at|date:"M d, Y H:i" }}</strong>
+
+<p>{{ update.message }}</p>
+
+{% if update.attachment %}
+<a href="{{ update.attachment.url }}">Download File</a>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+{% endif %}
+
+
+{% if logs %}
+<div class="card">
+
+<h3>Officer Activity Log</h3>
+
+{% for log in logs %}
+
+<div class="update-card">
+
+<strong>{{ log.timestamp|date:"M d, Y H:i" }}</strong>
+
+<p><b>{{ log.get_action_type_display }}</b></p>
+
+<p>{{ log.message }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+{% endif %}
+
+
+<a href="{% url 'admin_all_cases' %}" class="back-btn">
+← Back to All Cases
+</a>
+
+</div>
+
 {% endblock %}

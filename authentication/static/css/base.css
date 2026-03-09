@@ -1,53 +1,141 @@
-/* ===== BODY FIX ===== */
-body {
-    margin: 0;
-    padding-top: 55px; /* pushes content below fixed navbar */
+/* ═══════════════════════════════════════════════
+   BASE.CSS — Shared Navbar & Design System
+   CrimeSync — Crime Management System
+   ═══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── GLOBAL DESIGN TOKENS (Crime / Law Enforcement) ── */
+:root {
+    /* Primary — authority, trust */
+    --primary: #0c4a6e;
+    --primary-hover: #075985;
+    --primary-mid: #0e7490;
+    --primary-light: #e0f2fe;
+    --primary-pale: #f0f9ff;
+
+    /* Nav / sidebar — depth */
+    --navy: #0f172a;
+    --navy-mid: #1e293b;
+    --navy-light: #334155;
+
+    /* Danger — alerts, logout, destructive */
+    --danger: #b91c1c;
+    --danger-hover: #991b1b;
+    --danger-light: #fef2f2;
+    --danger-border: #fecaca;
+
+    /* Surfaces */
+    --surface: #ffffff;
+    --bg: #f1f5f9;
+    --bg-elevated: #f8fafc;
+    --border: #e2e8f0;
+    --border-subtle: #f1f5f9;
+
+    /* Text */
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-muted-light: #94a3b8;
+
+    /* Semantic */
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --info: #0369a1;
+    --info-bg: #e0f2fe;
+
+    /* Layout */
+    --nav-h: 64px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-nav: 0 4px 20px rgba(15, 23, 42, 0.25);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+    --transition: 0.2s ease;
 }
 
-/* ===== NAVBAR ===== */
+/* ── BODY ────────────────────────────────────── */
+body {
+    margin: 0;
+    padding-top: var(--nav-h);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ── NAVBAR ──────────────────────────────────── */
 .navbar {
-    background: linear-gradient(90deg, #0a0f1c, #220000);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 55px;
-
+    height: var(--nav-h);
+    background: var(--navy);
     display: flex;
-    align-items: center; /* vertical center */
+    align-items: center;
     z-index: 1000;
-
-    box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-nav);
+    transition: box-shadow var(--transition);
 }
 
-/* Full width container */
+.navbar:hover {
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.3);
+}
+
+/* ── NAV CONTAINER ───────────────────────────── */
 .nav-container {
     width: 100%;
-    height: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: var(--nav-h);
     display: flex;
-    justify-content: space-between; /* logo left, logout right */
-    align-items: center; /* vertical center */
-    padding: 0 30px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
 }
-
-/* ===== LOGO ===== */
+/* ── LOGO ────────────────────────────────────── */
 .logo {
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: white;
-    margin: 0;
-    line-height: 1;
-
-    position: relative;
-    top: 5px;   /* 👈 move down (increase to 4px or 5px if needed) */
+    letter-spacing: 2.5px;
+    color: var(--surface);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity var(--transition), transform var(--transition);
 }
-/* ===== NAV LINKS ===== */
+
+.logo:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+/* Shield icon — professional accent */
+.logo::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 32px;
+    background: var(--primary-mid);
+    clip-path: polygon(50% 0%, 100% 18%, 100% 60%, 50% 100%, 0% 60%, 0% 18%);
+    flex-shrink: 0;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(14, 116, 144, 0.35);
+}
+
+/* ── NAV LINKS ───────────────────────────────── */
 .nav-links {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 4px;
     margin: 0;
     padding: 0;
 }
@@ -59,11 +147,191 @@ body {
 
 .nav-links a {
     text-decoration: none;
-    font-size: 14px;
-    color: #c0c0c0;
-    transition: 0.3s ease;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted-light);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition), color var(--transition), transform 0.15s ease;
+    letter-spacing: 0.2px;
 }
 
 .nav-links a:hover {
-    color: #ff4d4d;
+    color: var(--surface);
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-1px);
+}
+
+.nav-links a:focus-visible {
+    outline: 2px solid var(--primary-mid);
+    outline-offset: 2px;
+}
+
+/* ── LOGOUT BUTTON ────────────────────────────── */
+.nav-links a[href*="logout"] {
+    color: #fca5a5;
+    border: 1.5px solid rgba(248, 113, 113, 0.4);
+    border-radius: var(--radius-sm);
+    padding: 7px 18px;
+    font-weight: 600;
+    transition: all var(--transition);
+}
+
+.nav-links a[href*="logout"]:hover {
+    background: rgba(185, 28, 28, 0.2);
+    color: #fecaca;
+    border-color: #f87171;
+}
+
+/* Back / citizen link in nav */
+.nav-links a[href*="citizen"] {
+    color: var(--text-muted-light);
+}
+
+.nav-links a[href*="citizen"]:hover {
+    color: var(--surface);
+    background: rgba(255, 255, 255, 0.08);
+}
+/* ================================= */
+/* OFFICER NAVBAR THEME */
+/* ================================= */
+
+.officer-navbar{
+background: linear-gradient(90deg,#2A1A12,#4b2e1f);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* officer logo color */
+
+.officer-navbar .logo{
+color:#f5e6d3;
+}
+
+/* shield icon */
+
+.officer-navbar .logo::before{
+background:#C8A27C;
+box-shadow:0 2px 8px rgba(200,162,124,0.4);
+}
+
+/* links */
+
+.officer-navbar .nav-links a{
+color:#e6d5c3;
+}
+
+/* hover */
+
+.officer-navbar .nav-links a:hover{
+background:rgba(255,255,255,0.08);
+color:#ffffff;
+}
+
+/* logout button */
+
+.officer-navbar .nav-links a[href*="logout"]{
+color:#f5b7b1;
+border:1px solid rgba(255,183,177,0.4);
+}
+
+.officer-navbar .nav-links a[href*="logout"]:hover{
+background:rgba(255,255,255,0.08);
+color:#ffffff;
+}
+
+/* ================================= */
+/* ADMIN NAVBAR THEME */
+/* ================================= */
+
+.admin-navbar{
+background: linear-gradient(90deg,#881337,#be123c);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* logo */
+
+.admin-navbar .logo{
+color:#ffe4e6;
+}
+
+/* shield icon */
+
+.admin-navbar .logo::before{
+background:#fb7185;
+box-shadow:0 2px 8px rgba(251,113,133,0.4);
+}
+
+/* links */
+
+.admin-navbar .nav-links a{
+color:#fecdd3;
+}
+
+/* hover */
+
+.admin-navbar .nav-links a:hover{
+background:rgba(255,255,255,0.1);
+color:white;
+}
+
+/* logout button */
+
+.admin-navbar .nav-links a[href*="logout"]{
+color:#fecaca;
+border:1px solid rgba(254,202,202,0.4);
+}
+
+.admin-navbar .nav-links a[href*="logout"]:hover{
+background:rgba(255,255,255,0.12);
+color:white;
+}
+.back-link{
+
+padding:6px 14px;
+
+border-radius:8px;
+
+background:rgba(255,255,255,0.15);
+
+color:white;
+
+font-weight:500;
+
+text-decoration:none;
+
+transition:.2s;
+
+}
+
+.back-link:hover{
+
+background:rgba(255,255,255,0.25);
+
+
+
+}
+
+/* ================================= */
+/* AUTH / LOGIN NAVBAR COLOR OVERRIDE */
+/* ================================= */
+
+.auth-navbar .logo{
+color:#ef4444; /* red text matching login button */
+}
+
+/* shield icon */
+
+.auth-navbar .logo::before{
+background:#dc2626; /* red shield */
+box-shadow:0 2px 8px rgba(220,38,38,0.4);
+}
+
+/* nav links */
+
+.auth-navbar .nav-links a{
+color:#fecaca; /* soft red */
+}
+
+.auth-navbar .nav-links a:hover{
+color:#ffffff;
 }
