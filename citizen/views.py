@@ -8,24 +8,41 @@ from django.utils import timezone
 from .forms import CitizenUpdateForm
 # Create your views here.
 
+from django.db.models import Q
+from datetime import datetime
+
 def citizen(request):
+
     user = request.user
     view = request.GET.get("view")
-    search = request.GET.get("search")
+
+    title = request.GET.get("title")
+    category = request.GET.get("category")
+    year = request.GET.get("year")
 
     reports = Complaint.objects.filter(user=user)
 
-    # 🔍 SEARCH FILTER
-    if search:
-        reports = reports.filter(
-            title__icontains=search
-        ) | reports.filter(
-            category__icontains=search
-        )
+    # 🔍 TITLE SEARCH
+    if title:
+        reports = reports.filter(title__icontains=title)
 
+    # 🔍 CATEGORY FILTER
+    if category:
+        reports = reports.filter(category__icontains=category)
+
+    # 🔍 YEAR FILTER
+    if year:
+        reports = reports.filter(created_at__year=year)
+
+    # DASHBOARD COUNTS
     total_reports = reports.count()
     active_reports = reports.filter(status="INVESTIGATING").count()
     resolved_reports = reports.filter(status="RESOLVED").count()
+
+    from datetime import datetime
+
+    current_year = datetime.now().year
+    years = list(range(current_year, current_year-5, -1))
 
     context = {
         "total_reports": total_reports,
@@ -33,7 +50,10 @@ def citizen(request):
         "resolved_reports": resolved_reports,
         "reports": reports.order_by("-created_at"),
         "view": view,
-        "search": search
+        "title": title,
+        "category": category,
+        "year": year,
+        "years": years
     }
 
     return render(request, "citizen.html", context)
@@ -126,7 +146,7 @@ def update_complaint(request, pk):
         if form.is_valid():
             updated_complaint = form.save()
 
-            # 🔔 SEND EMAIL TO ASSIGNED OFFICER
+           
             officer = updated_complaint.assigned_officer
 
             if officer and officer.email:
@@ -171,7 +191,7 @@ def track_case(request, pk):
     complaint = get_object_or_404(
         Complaint,
         pk=pk,
-        user=request.user   # security: only owner can view
+        user=request.user   
     )
 
     logs = CaseLog.objects.filter(case=complaint)
@@ -190,12 +210,69 @@ def citizen_profile(request):
 
     return render(request, "profile.html", context)
 
+from django.contrib import messages
+from django.shortcuts import render, redirect
+from django.contrib.auth import update_session_auth_hash
+
 def edit_profile(request):
+
     user = request.user
 
     if request.method == "POST":
-        user.address = request.POST.get("address")
-        user.save()
-        return redirect("citizen_profile")
+
+        action = request.POST.get("action")
+
+        # ========================
+        # UPDATE PROFILE
+        # ========================
+
+        if action == "update_profile":
+
+            user.first_name = request.POST.get("first_name") or user.first_name
+            user.last_name = request.POST.get("last_name") or user.last_name
+            user.username = request.POST.get("username") or user.username
+            user.email = request.POST.get("email") or user.email
+
+            user.phone = request.POST.get("phone") or user.phone
+            user.age = request.POST.get("age") or user.age
+            user.gender = request.POST.get("gender") or user.gender
+
+            user.address = request.POST.get("address") or user.address
+            user.state = request.POST.get("state") or user.state
+            user.district = request.POST.get("district") or user.district
+            user.pincode = request.POST.get("pincode") or user.pincode
+
+            user.save()
+
+            messages.success(request, "Profile updated successfully.")
+
+            return redirect("citizen_profile")
+
+        # ========================
+        # RESET PASSWORD
+        # ========================
+
+        elif action == "reset_password":
+
+            new_password = request.POST.get("new_password")
+            confirm_password = request.POST.get("confirm_password")
+
+            if not new_password or not confirm_password:
+                messages.error(request, "Please enter both password fields.")
+                return redirect("edit_profile")
+
+            if new_password != confirm_password:
+                messages.error(request, "Passwords do not match.")
+                return redirect("edit_profile")
+
+            user.set_password(new_password)
+            user.save()
+
+            # keep user logged in
+            update_session_auth_hash(request, user)
+
+            messages.success(request, "Password updated successfully.")
+
+            return redirect("citizen_profile")
 
     return render(request, "edit_profile.html", {"user": user})

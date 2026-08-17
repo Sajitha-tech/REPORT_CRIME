@@ -9,16 +9,36 @@ class User(AbstractUser):
         ('CITIZEN', 'Citizen'),
     )
 
+    GENDER_CHOICES = (
+        ('MALE', 'Male'),
+        ('FEMALE', 'Female'),
+        ('OTHER', 'Other'),
+    )
+    
+    
     role = models.CharField(max_length=20, choices=ROLE_CHOICES)
-
-    # Common fields
+     
     phone = models.CharField(max_length=15, blank=True)
     address = models.TextField(blank=True)
 
-    # Officer-only field
-    designation = models.CharField(max_length=100, blank=True,null=True)
+    age = models.PositiveIntegerField(null=True, blank=True)
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES, blank=True)
+
+    district = models.CharField(max_length=100, blank=True)
+    state = models.CharField(max_length=100, blank=True)
+    pincode = models.CharField(max_length=10, blank=True)
+
+   
+
+    # Officer Fields
+    designation = models.CharField(max_length=100, blank=True, null=True)
+    police_station = models.CharField(max_length=150, blank=True, null=True)
+
+  
+    def __str__(self):
+      return self.full_name
+
     def save(self, *args, **kwargs):
-        # 🔥 If superuser → force role to ADMIN
         if self.is_superuser:
             self.role = 'ADMIN'
         super().save(*args, **kwargs)

@@ -1,0 +1,55 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/citizen.css' %}">
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="{% url 'citizen' %}" class="sidebar-red-btn">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'citizen' %}?view=reports"
+                   class="sidebar-red-btn">
+                    My Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'citizen_profile' %}"
+                   class="sidebar-red-btn">
+                    My Profile
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="profile">
+            <h4>{{ request.user.username }}</h4>
+            <p>Citizen</p>
+            <a href="{% url 'logout' %}">Sign Out</a>
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        {% block citizen_content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+{% endblock %}

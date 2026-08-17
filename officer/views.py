@@ -121,7 +121,6 @@ def manage_case(request, id):
 
         messages_for_email = []
 
-        # 1️⃣ Officer Note
         note = request.POST.get("note")
         if note:
             CaseLog.objects.create(
@@ -132,7 +131,6 @@ def manage_case(request, id):
             )
             messages_for_email.append(f"Officer Note: {note}")
 
-        # 2️⃣ Evidence Review
         evidence_response = request.POST.get("evidence_response")
         if evidence_response:
             CaseLog.objects.create(
@@ -143,7 +141,7 @@ def manage_case(request, id):
             )
             messages_for_email.append(f"Evidence Review: {evidence_response}")
 
-        # 3️⃣ Status Update
+       
         status = request.POST.get("status")
         if status:
             case.status = status
@@ -160,7 +158,7 @@ def manage_case(request, id):
                 f"Case Status Updated To: {case.get_status_display()}"
             )
 
-        # 4️⃣ Case Progress Update
+       
         case_update = request.POST.get("case_update")
         if case_update:
             CaseLog.objects.create(
@@ -172,7 +170,7 @@ def manage_case(request, id):
 
             messages_for_email.append(f"Case Update: {case_update}")
 
-        # 5️⃣ Officer Investigation Finding (NEW)
+     
         finding_message = request.POST.get("finding_message")
         finding_file = request.FILES.get("finding_file")
 
@@ -186,7 +184,7 @@ def manage_case(request, id):
 
             messages_for_email.append("Officer uploaded new investigation evidence.")
 
-        # 📧 SEND EMAIL
+
         if messages_for_email:
 
             full_message = "\n\n".join(messages_for_email)
@@ -212,15 +210,13 @@ Crime Investigation Department
 
         return redirect("manage_case", id=case.id)
 
-    # Fetch logs
+ 
     logs = CaseLog.objects.filter(case=case)
 
-    # Citizen updates
     citizen_updates = CitizenUpdate.objects.filter(
         complaint=case
     ).order_by("-created_at")
 
-    # Officer updates
     officer_updates = CaseUpdate.objects.filter(
         complaint=case
     ).order_by("-created_at")
@@ -285,13 +281,116 @@ def officer_profile(request):
 
     return render(request, "officer_profile.html", context)
 
+
+from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
+from django.contrib.auth import get_user_model
+import re
+
+User = get_user_model()
+
 def edit_profile(request):
     user = request.user
 
     if request.method == "POST":
+
+        first_name = request.POST.get("first_name")
+        last_name = request.POST.get("last_name")
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        phone = request.POST.get("phone")
         designation = request.POST.get("designation")
+        police_station = request.POST.get("police_station")
+        state = request.POST.get("state")
+        district = request.POST.get("district")
+
+        new_password = request.POST.get("new_password")
+        confirm_password = request.POST.get("confirm_password")
+
+        # ----------------------------
+        # REQUIRED FIELD VALIDATION
+        # ----------------------------
+
+        if not first_name or not last_name:
+            messages.error(request, "First name and last name are required.")
+            return redirect("officer_edit_profile")
+
+        if not username:
+            messages.error(request, "Username is required.")
+            return redirect("officer_edit_profile")
+
+        if not email:
+            messages.error(request, "Email is required.")
+            return redirect("officer_edit_profile")
+
+        # ----------------------------
+        # EMAIL VALIDATION
+        # ----------------------------
+
+        email_regex = r'^\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+
+        if not re.match(email_regex, email):
+            messages.error(request, "Enter a valid email address.")
+            return redirect("officer_edit_profile")
+
+        # ----------------------------
+        # PHONE VALIDATION
+        # ----------------------------
+
+        if phone and not re.fullmatch(r'[6-9]\d{9}', phone):
+            messages.error(request, "Enter a valid 10-digit phone number.")
+            return redirect("officer_edit_profile")
+
+        # ----------------------------
+        # USERNAME UNIQUE CHECK
+        # ----------------------------
+
+        if User.objects.exclude(id=user.id).filter(username=username).exists():
+            messages.error(request, "Username already taken.")
+            return redirect("officer_edit_profile")
+
+        # ----------------------------
+        # EMAIL UNIQUE CHECK
+        # ----------------------------
+
+        if User.objects.exclude(id=user.id).filter(email=email).exists():
+            messages.error(request, "Email already registered.")
+            return redirect("officer_edit_profile")
+
+        # ----------------------------
+        # PASSWORD VALIDATION
+        # ----------------------------
+
+        if new_password:
+
+            if new_password != confirm_password:
+                messages.error(request, "Passwords do not match.")
+                return redirect("officer_edit_profile")
+
+            if len(new_password) < 6:
+                messages.error(request, "Password must be at least 6 characters.")
+                return redirect("officer_edit_profile")
+
+            user.set_password(new_password)
+            update_session_auth_hash(request, user)
+
+        # ----------------------------
+        # SAVE USER
+        # ----------------------------
+
+        user.first_name = first_name
+        user.last_name = last_name
+        user.username = username
+        user.email = email
+        user.phone = phone
         user.designation = designation
-        user.save()   # ✅ saves to database
+        user.police_station = police_station
+        user.state = state
+        user.district = district
+
+        user.save()
+
+        messages.success(request, "Profile updated successfully.")
 
         return redirect("officer_profile")
 

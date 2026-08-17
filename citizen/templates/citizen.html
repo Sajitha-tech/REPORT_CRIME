@@ -45,19 +45,38 @@
 
 <form method="GET" class="search-bar">
 
-    <input type="hidden" name="view" value="reports">
+<input type="hidden" name="view" value="reports">
 
-    <input 
-        type="text" 
-        name="search" 
-        placeholder="Search by title or category..."
-        value="{{ search }}"
-    >
+<input 
+type="text"
+name="title"
+placeholder="Search by title..."
+value="{{ title|default:'' }}"
+>
 
-    <button type="submit">Search</button>
+<select name="category">
+
+<option value="">All Categories</option>
+<option value="Theft">Theft</option>
+<option value="Assault">Assault</option>
+<option value="Fraud">Fraud</option>
+<option value="Cyber Crime">Cyber Crime</option>
+
+</select>
+
+<select name="year">
+
+<option value="">All Years</option>
+
+{% for y in years %}
+<option value="{{ y }}">{{ y }}</option>
+{% endfor %}
+
+</select>
+
+<button type="submit">Search</button>
 
 </form>
-
 <br>
         {% for report in reports %}
             <div class="report-card">
@@ -65,9 +84,11 @@
                     <a href="{% url 'report_detail' report.pk %}">
                         {{ report.title }}
                     </a>
-
+ 
                 </h4>
-                <br>
+                
+                 <p>Status: {{ report.get_status_display }}</p>
+    <p>Filed on: {{ report.created_at|date:"M d, Y H:i" }}</p>
             </div>
         {% empty %}
             <p>No reports filed yet.</p>
@@ -109,6 +130,7 @@
         <a href="{% url 'report_detail' report.pk %}" class="report-link">
             {{ report.title }}
         </a>
+
     </h4>
 
     <p>Status: {{ report.get_status_display }}</p>

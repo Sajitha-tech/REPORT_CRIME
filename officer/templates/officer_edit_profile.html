@@ -1,7 +1,7 @@
-{% extends "basenav.html" %}
+{% extends "officer_base.html" %}
 {% load static %}
 
-{% block content %}
+{% block officer_content %}
 
 <link rel="stylesheet" href="{% static 'css/office.css' %}">
 
@@ -23,14 +23,60 @@
 
 <div class="profile-info">
 
-<h2>{{ user.username }}</h2>
+<h2>Edit Profile</h2>
 
-<p><strong>Email:</strong> {{ user.email }}</p>
+</div>
 
-<p><strong>Phone:</strong> {{ user.phone }}</p>
+<div style="margin-left:auto; display:flex; gap:10px;">
 
+<button type="submit" class="manage-btn">Save</button>
+</div>
+
+</div>
+
+<hr style="margin:20px 0; border-color:#E8DCD2;">
+
+
+<div class="case-details">
+
+<div class="detail-row">
+<span>First Name</span>
 <p>
-<strong>Designation:</strong>
+<input type="text" name="first_name" value="{{ user.first_name }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Last Name</span>
+<p>
+<input type="text" name="last_name" value="{{ user.last_name }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Username</span>
+<p>
+<input type="text" name="username" value="{{ user.username }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Email</span>
+<p>
+<input type="email" name="email" value="{{ user.email }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Phone</span>
+<p>
+<input type="text" name="phone" value="{{ user.phone }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Designation</span>
+<p>
 
 <select name="designation" class="form-input">
 
@@ -47,29 +93,131 @@
 </select>
 
 </p>
+</div>
+
+<div class="detail-row">
+<span>Police Station</span>
+<p>
+<input type="text" name="police_station" value="{{ user.police_station }}" class="form-input">
+</p>
+</div>
+
+<div class="detail-row">
+<span>State</span>
+<p>
+<select name="state" id="id_state" class="form-input">
+
+<option value="">Select State</option>
+
+<option value="Kerala" {% if user.state == "Kerala" %}selected{% endif %}>Kerala</option>
+<option value="Tamil Nadu" {% if user.state == "Tamil Nadu" %}selected{% endif %}>Tamil Nadu</option>
+<option value="Karnataka" {% if user.state == "Karnataka" %}selected{% endif %}>Karnataka</option>
+
+<option value="Other" {% if user.state == "Other" %}selected{% endif %}>Other</option>
+
+</select>
+</p>
+</div>
+
+<div class="detail-row">
+<span>District</span>
+<p>
+<select name="district" id="id_district" class="form-input">
+
+<option value="{{ user.district }}">{{ user.district }}</option>
+
+</select>
+</p>
+</div>
 
 </div>
 
-<div style="margin-left:auto; display:flex; gap:10px;">
 
-<a href="{% url 'officer_profile' %}" class="back-btn">
-← Back
-</a>
+<hr style="margin:25px 0;">
 
-<button type="submit" class="manage-btn">
-💾 Save
-</button>
 
+<h3 style="margin-bottom:10px;">Reset Password</h3>
+
+<div class="case-details">
+
+<div class="detail-row">
+<span>New Password</span>
+<p>
+<input type="password" name="new_password" class="form-input" placeholder="Enter new password">
+</p>
+</div>
+
+<div class="detail-row">
+<span>Confirm Password</span>
+<p>
+<input type="password" name="confirm_password" class="form-input" placeholder="Confirm password">
+</p>
 </div>
 
 </div>
 
 </form>
-
 </div>
 
 </div>
 
 </div>
+{% if messages %}
+{% for message in messages %}
+<div class="alert">{{ message }}</div>
+{% endfor %}
+{% endif %}
+<script>
 
+const stateDistricts = {
+
+Kerala:[
+"Thiruvananthapuram","Kollam","Pathanamthitta","Alappuzha","Kottayam",
+"Idukki","Ernakulam","Thrissur","Palakkad","Malappuram",
+"Kozhikode","Wayanad","Kannur","Kasaragod"
+],
+
+"Tamil Nadu":[
+"Chennai","Coimbatore","Madurai","Salem","Tiruchirappalli",
+"Erode","Tirunelveli","Vellore"
+],
+
+Karnataka:[
+"Bangalore Urban","Mysuru","Mangalore","Hubli",
+"Belgaum","Ballari","Shimoga","Tumakuru"
+]
+
+};
+
+const stateSelect = document.getElementById("id_state");
+const districtSelect = document.getElementById("id_district");
+
+if(stateSelect){
+
+stateSelect.addEventListener("change", function(){
+
+const state = this.value;
+
+districtSelect.innerHTML = "<option value=''>Select District</option>";
+
+if(stateDistricts[state]){
+
+stateDistricts[state].forEach(function(d){
+
+const option = document.createElement("option");
+
+option.value = d;
+option.textContent = d;
+
+districtSelect.appendChild(option);
+
+});
+
+}
+
+});
+
+}
+
+</script>
 {% endblock %}

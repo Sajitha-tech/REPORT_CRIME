@@ -1,7 +1,7 @@
-{% extends "basenav.html" %}
+{% extends "officer_base.html" %}
 {% load static %}
 
-{% block content %}
+{% block officer_content %}
 
 <link rel="stylesheet" href="{% static 'css/office.css' %}">
 
@@ -19,14 +19,9 @@
 
 <div class="profile-info">
 
-<h2>{{ user.username }}</h2>
+<h2>{{ user.first_name }} {{ user.last_name }}</h2>
 
-<p><strong>Email:</strong> {{ user.email }}</p>
-<p><strong>Phone:</strong> {{ user.phone }}</p>
-
-{% if user.designation %}
-<p><strong>Designation:</strong> {{ user.designation }}</p>
-{% endif %}
+<p><strong>Username:</strong> {{ user.username }}</p>
 
 </div>
 
@@ -36,8 +31,45 @@
 
 </div>
 
+
+<hr style="margin:20px 0; border-color:#E8DCD2;">
+
+
+<div class="case-details">
+
+<div class="detail-row">
+<span>Email</span>
+<p>{{ user.email }}</p>
 </div>
 
+<div class="detail-row">
+<span>Phone</span>
+<p>{{ user.phone }}</p>
+</div>
+
+<div class="detail-row">
+<span>Designation</span>
+<p>{{ user.designation }}</p>
+</div>
+
+<div class="detail-row">
+<span>Police Station</span>
+<p>{{ user.police_station }}</p>
+</div>
+
+<div class="detail-row">
+<span>State</span>
+<p>{{ user.state }}</p>
+</div>
+
+<div class="detail-row">
+<span>District</span>
+<p>{{ user.district }}</p>
+</div>
+
+</div>
+
+</div>
 </div>
 
 </div>

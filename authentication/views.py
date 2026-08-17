@@ -62,13 +62,14 @@ def logout(request):
 
 
 def signup(request):
+
     role = request.GET.get("role")
 
-    # If no role selected → show role selection page
+    # If role not selected → show role selection
     if not role:
         return render(request, "signup.html")
 
-    # Choose form based on role
+    # Select form
     if role == "OFFICER":
         form_class = OfficerSignupForm
     else:
@@ -76,12 +77,34 @@ def signup(request):
         form_class = CitizenSignupForm
 
     if request.method == "POST":
+
         form = form_class(request.POST)
 
         if form.is_valid():
+
             user = form.save(commit=False)
+
+            # Handle Other State
+            state = request.POST.get("state")
+            other_state = request.POST.get("other_state")
+
+            if state == "Other" and other_state:
+                user.state = other_state
+            else:
+                user.state = state
+
+            # Handle Manual District
+            district = request.POST.get("district")
+            manual_district = request.POST.get("manual_district")
+
+            if manual_district:
+                user.district = manual_district
+            else:
+                user.district = district
+
             user.role = role
             user.set_password(form.cleaned_data["password"])
+
             user.save()
 
             return redirect("login")
@@ -93,7 +116,6 @@ def signup(request):
         "form": form,
         "role": role
     })
-
 
 User = get_user_model()
 

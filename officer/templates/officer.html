@@ -1,116 +1,80 @@
-{% extends "basenav.html" %}
+{% extends "officer_base.html" %}
 {% load static %}
 
-{% block content %}
-<link rel="stylesheet" href="{% static 'css/office.css' %}">
+{% block officer_content %}
 
-<div class="officer-layout">
+<h1>Officer Dashboard</h1>
+<p class="subtitle">Manage your assigned investigations.</p>
 
-    <!-- SIDEBAR -->
-    <div class="officer-sidebar">
-<h3>DASHBOARD</h3>
-        <ul class="menu">
-
-    <li class="menu-item">
-        <a href="{% url 'officer_cases' %}" class="menu-link">
-            My Cases
-        </a>
-    </li>
-
-    <li class="menu-item">
-        <a href="{% url 'officer_profile' %}" class="menu-link">
-            My Profile
-        </a>
-    </li>
-</ul>
-    
-          
-        <div class="profile">
-            <p><strong>{{ request.user.username }}</strong></p>
-            <small>Officer</small>
-        </div>
+<div class="stats-row">
+    <div class="stat-card">
+        <h2>{{ total_assigned }}</h2>
+        <p>Total Assigned</p>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div class="officer-main">
+    <div class="stat-card active">
+        <h2>{{ active_cases }}</h2>
+        <p>Active</p>
+    </div>
 
-        <h1>Officer Dashboard</h1>
-        <p class="subtitle">Manage your assigned investigations.</p>
+    <div class="stat-card resolved">
+        <h2>{{ resolved_cases }}</h2>
+        <p>Resolved</p>
+    </div>
+</div>
 
-        <!-- STATS -->
-        <div class="stats-row">
-            <div class="stat-card">
-                <h2>{{ total_assigned }}</h2>
-                <p>Total Assigned</p>
-            </div>
-
-            <div class="stat-card active">
-                <h2>{{ active_cases }}</h2>
-                <p>Active</p>
-            </div>
-
-            <div class="stat-card resolved">
-                <h2>{{ resolved_cases }}</h2>
-                <p>Resolved</p>
-            </div>
-        </div>
-
-        <!-- CASE LIST -->
-       <h2>Assigned Cases</h2>
+<h2>Assigned Cases</h2>
 
 {% for case in cases %}
 <div class="case-card">
 
-    <div class="case-top">
-        <span class="case-id">{{ case.case_id }}</span>
+<div class="case-top">
+<span class="case-id">{{ case.case_id }}</span>
 
-        <!-- STATUS DROPDOWN -->
-        <form method="POST" action="{% url 'update_case_status' case.id %}">
-            {% csrf_token %}
-            <select name="status" class="status-dropdown" onchange="this.form.submit()">
-                {% for key,value in case.STATUS_CHOICES %}
-                    <option value="{{ key }}" {% if case.status == key %}selected{% endif %}>
-                        {{ value }}
-                    </option>
-                {% endfor %}
-            </select>
-        </form>
-    </div>
+<form method="POST" action="{% url 'update_case_status' case.id %}">
+{% csrf_token %}
 
-    <h3>{{ case.title }}</h3>
+<select name="status" class="status-dropdown" onchange="this.form.submit()">
+{% for key,value in case.STATUS_CHOICES %}
+<option value="{{ key }}" {% if case.status == key %}selected{% endif %}>
+{{ value }}
+</option>
+{% endfor %}
+</select>
 
-    <div class="case-meta">
+</form>
+</div>
 
-        <div>
-            <small>Citizen Name</small>
-            <p>{{ case.user.username }}</p>
-        </div>
+<h3>{{ case.title }}</h3>
 
-        <div>
-            
-            <p>
-                  {% if case.user.email %}
-    <p><strong>Email:</strong> {{ case.user.email }}</p>
-    {% endif %}
+<div class="case-meta">
 
-    {% if case.user.phone %}
-    <p><strong>Phone:</strong> {{ case.user.phone }}</p>
-    {% endif %}
-            </p>
-        </div>
+<div>
+<small>Citizen Name</small>
+<p>{{ case.user.username }}</p>
+</div>
 
-        <a href="{% url 'manage_case' case.id %}" class="manage-btn">
-            Manage Case
-        </a>
+<div>
 
-    </div>
+{% if case.user.email %}
+<p><strong>Email:</strong> {{ case.user.email }}</p>
+{% endif %}
+
+{% if case.user.phone %}
+<p><strong>Phone:</strong> {{ case.user.phone }}</p>
+{% endif %}
+
+</div>
+
+<a href="{% url 'manage_case' case.id %}" class="manage-btn">
+Manage Case
+</a>
+
+</div>
 
 </div>
 {% empty %}
 <p>No assigned cases.</p>
 {% endfor %}
-
-    </div>
-</div>
 
 {% endblock %}

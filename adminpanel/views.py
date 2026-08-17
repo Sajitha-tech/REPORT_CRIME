@@ -14,7 +14,7 @@ def admin_dashboard(request):
     if request.user.role != "ADMIN":
         return HttpResponseForbidden("Not authorized")
 
-    # ===== Inline Assignment Handling =====
+   
     if request.method == "POST":
         complaint_id = request.POST.get("complaint_id")
         officer_id = request.POST.get("officer_id")
@@ -22,13 +22,13 @@ def admin_dashboard(request):
 
         complaint = get_object_or_404(Complaint, id=complaint_id)
         officer = get_object_or_404(User, id=officer_id, role="OFFICER")
-         # ===== STATUS UPDATE =====
+       
         if new_status:
                 complaint.status = new_status
                 complaint.save()
                 return redirect("admin_dashboard")
 
-        # Conflict check
+       
         if complaint.user != officer:
             active_cases = Complaint.objects.filter(
                 assigned_officer=officer,
@@ -60,11 +60,10 @@ def admin_dashboard(request):
                     fail_silently=False,
                 )
 
-                # ===== SEND EMAIL TO CITIZEN =====
                
         return redirect("admin_dashboard")
 
-    # ===== Dashboard Data =====
+   
     complaints = Complaint.objects.all().order_by("-created_at")
 
     total_cases = complaints.count()

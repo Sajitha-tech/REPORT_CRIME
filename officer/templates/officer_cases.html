@@ -1,5 +1,7 @@
+{% extends "officer_base.html" %}
 {% load static %}
 
+{% block officer_content %}
 <link rel="stylesheet" href="{% static 'css/office.css' %}">
 
 <h2>My Assigned Cases</h2>
@@ -23,3 +25,6 @@
 {% empty %}
 <p>No assigned cases.</p>
 {% endfor %}
+
+
+{% endblock %}

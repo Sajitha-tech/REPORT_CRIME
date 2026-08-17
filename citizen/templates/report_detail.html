@@ -1,7 +1,8 @@
-{% extends "basenav.html" %}
-{% load static %}
 
-{% block content %}
+{% extends "citizen_base.html" %}
+{% load static %}
+{% block citizen_content %}
+
 
 <link rel="stylesheet" href="{% static 'css/citizen.css' %}">
 
@@ -30,6 +31,17 @@
 {% endif %}
 
 <p><strong>Filed on:</strong> {{ report.created_at|date:"M d, Y H:i" }}</p>
+<p>
+<strong>Assigned Officer:</strong>
+<span class="status-badge">
+{% if report.assigned_officer %}
+👮 {{ report.assigned_officer.first_name }}
+{% else %}
+Not Assigned
+{% endif %}
+</span>
+</p>
+
 
 {% if latest_update and latest_update.proof %}
 <p><strong>Proof:</strong></p>
@@ -141,7 +153,7 @@ Download Investigation File
 {{ form.proof }}
 </div>
 
-<button type="submit" class="edit-btn">
+<button type="submit" " class="save-btn"">
 Submit Update
 </button>
 

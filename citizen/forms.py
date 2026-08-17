@@ -34,7 +34,7 @@ class ComplaintForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # 🔥 Replace default --------- with custom placeholder
+       
         self.fields["category"].choices = [("", "Select Category")] + list(
             self.fields["category"].choices
         )
@@ -43,12 +43,12 @@ class ComplaintForm(forms.ModelForm):
         file = self.cleaned_data.get("proof")
 
         if file:
-            # ✅ 1️⃣ File Size Validation (Limit: 10MB)
+            
             max_size = 10 * 1024 * 1024  # 10MB
             if file.size > max_size:
                 raise ValidationError("File size must be under 10MB.")
 
-            # ✅ 2️⃣ File Extension Validation
+           
             allowed_extensions = [
                 ".jpg", ".jpeg", ".png", ".gif",
                 ".mp4", ".mov", ".avi",

@@ -341,3 +341,105 @@ color:#2563eb;
 background:#fee2e2;
 color:#dc2626;
 }
+
+/* ================= SIGNUP LAYOUT ================= */
+
+/* wider card only for signup */
+.signup-container{
+width:720px;
+max-width:95%;
+padding:45px 50px;
+}
+
+/* 2 column form grid */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+/* reduce spacing inside grid */
+
+.form-grid .form-group{
+margin-bottom:8px;
+}
+
+/* inputs look better in grid */
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea{
+padding:12px 14px;
+font-size:14px;
+}
+.address-group textarea{
+min-height:70px;
+}
+/* button full width */
+
+.form-grid .auth-btn{
+grid-column:span 2;
+margin-top:10px;
+}
+
+/* cleaner errors */
+
+.form-error{
+font-size:12px;
+color:#dc2626;
+margin-top:4px;
+}
+/* Address field full width */
+.form-grid textarea[name="address"]{
+grid-column: span 2;
+min-height:90px;
+resize:vertical;
+display:block;
+}
+/* ================= SIGNUP FIELD ALIGNMENT ================= */
+
+
+/* keep spacing consistent */
+.form-grid .form-group{
+display:flex;
+flex-direction:column;
+}
+
+/* Make address field full width in grid */
+.form-grid .form-group:has(textarea[name="address"]){
+grid-column: span 2;
+}
+
+/* smoother input interaction */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+transform:scale(1.01);
+}
+
+/* cleaner placeholder */
+::placeholder{
+color:#94a3b8;
+font-size:13px;
+}
+
+/* mobile */
+
+@media(max-width:768px){
+
+.signup-container{
+width:100%;
+padding:35px 25px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.form-grid .auth-btn{
+grid-column:span 1;
+}
+
+}
+

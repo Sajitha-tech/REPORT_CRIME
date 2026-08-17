@@ -1,0 +1,51 @@
+{% extends "basenav.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/office.css' %}">
+
+<div class="officer-layout">
+
+    <!-- SIDEBAR -->
+    <div class="officer-sidebar">
+
+
+        <ul class="menu">
+ <li class="menu-item">
+                <a href="{% url 'officer_dashboard' %}" class="menu-link">
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="menu-item">
+                <a href="{% url 'officer_cases' %}" class="menu-link">
+                    My Cases
+                </a>
+            </li>
+
+            <li class="menu-item">
+                <a href="{% url 'officer_profile' %}" class="menu-link">
+                    My Profile
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="profile">
+            <p><strong>{{ request.user.username }}</strong></p>
+            <small>Officer</small>
+        </div>
+
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div class="officer-main">
+
+        {% block officer_content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+{% endblock %}

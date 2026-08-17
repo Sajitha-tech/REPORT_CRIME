@@ -3,74 +3,215 @@
 <head>
     <title>Signup - CrimeSync</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     {% load static %}
+
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== 2 COLUMN FORM ===== */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.form-group{
+display:flex;
+flex-direction:column;
+}
+
+.auth-btn{
+grid-column:span 2;
+}
+
+/* mobile */
+@media(max-width:768px){
+.form-grid{
+grid-template-columns:1fr;
+}
+.auth-btn{
+grid-column:span 1;
+}
+}
+
+</style>
+
 </head>
 
 <body class="auth-page">
 
 {% include 'basenav.html' %}
-
-<div class="auth-container">
+<div class="auth-container signup-container">
 
 {% if not role %}
 
-    <h2>Select Account Type</h2>
+<h2>Select Account Type</h2>
 
-    <div class="role-cards">
+<div class="role-cards">
 
-    <a href="{% url 'signup' %}?role=CITIZEN" class="role-card">
-        <div class="role-icon citizen">
-            <i class="fa-solid fa-user"></i>
-        </div>
-        <h3>Citizen</h3>
-    </a>
+<a href="{% url 'signup' %}?role=CITIZEN" class="role-card">
+<div class="role-icon citizen">
+<i class="fa-solid fa-user"></i>
+</div>
+<h3>Citizen</h3>
+</a>
 
-    <a href="{% url 'signup' %}?role=OFFICER" class="role-card">
-        <div class="role-icon officer">
-            <i class="fa-solid fa-shield-halved"></i>
-        </div>
-        <h3>Officer</h3>
-    </a>
+<a href="{% url 'signup' %}?role=OFFICER" class="role-card">
+<div class="role-icon officer">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<h3>Officer</h3>
+</a>
 
 </div>
 
 {% else %}
 
-    <h2>Create {{ role|title }} Account</h2>
+<h2>Create {{ role|title }} Account</h2>
 
-    {% if messages %}
-        {% for message in messages %}
-            <p style="color:red; text-align:center;">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+{% if messages %}
+{% for message in messages %}
+<p class="form-error">{{ message }}</p>
+{% endfor %}
+{% endif %}
 
-    <form method="POST">
-        {% csrf_token %}
+<form method="POST">
 
-        {{ form.non_field_errors }}
+{% csrf_token %}
 
-        {% for field in form %}
-            <div class="form-group">
-                {{ field.label_tag }}
-                {{ field }}
-                {{ field.errors }}
-            </div>
-        {% endfor %}
+{{ form.non_field_errors }}
 
-        <button type="submit" class="auth-btn">Sign Up</button>
-    </form>
+<div class="form-grid">
 
-    <p>
-        Already have an account?
-        <a href="{% url 'login' %}">Login here</a>
-    </p>
+{% for field in form %}
+
+<div class="form-group address-group">
+
+<label for="{{ field.id_for_label }}">
+{{ field.label }}
+</label>
+
+{{ field }}
+
+{% if field.errors %}
+<small class="form-error">
+{{ field.errors }}
+</small>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<!-- OTHER STATE -->
+<div class="form-group" id="other_state_box" style="display:none;">
+<label>Enter State</label>
+<input type="text" name="other_state" class="form-input">
+</div>
+
+<!-- MANUAL DISTRICT -->
+<div class="form-group" id="manual_district_box" style="display:none;">
+<label>Enter District</label>
+<input type="text" name="manual_district" class="form-input">
+</div>
+
+<button type="submit" class="auth-btn">
+<i class="fa-solid fa-user-plus"></i>
+Sign Up
+</button>
+
+</div>
+
+</form>
+
+<p class="auth-switch">
+Already have an account?
+<a href="{% url 'login' %}">Login here</a>
+</p>
 
 {% endif %}
 
 </div>
+
+<script>
+
+const stateDistricts = {
+
+Kerala:[
+"Thiruvananthapuram","Kollam","Pathanamthitta","Alappuzha","Kottayam",
+"Idukki","Ernakulam","Thrissur","Palakkad","Malappuram",
+"Kozhikode","Wayanad","Kannur","Kasaragod"
+],
+
+"Tamil Nadu":[
+"Chennai","Coimbatore","Madurai","Salem","Tiruchirappalli",
+"Erode","Tirunelveli","Vellore"
+],
+
+Karnataka:[
+"Bangalore Urban","Mysuru","Mangalore","Hubli",
+"Belgaum","Ballari","Shimoga","Tumakuru"
+]
+
+};
+
+const stateSelect = document.getElementById("id_state");
+const districtSelect = document.getElementById("id_district");
+
+const otherStateBox = document.getElementById("other_state_box");
+const manualDistrictBox = document.getElementById("manual_district_box");
+
+if(stateSelect){
+
+stateSelect.addEventListener("change", function(){
+
+const state = this.value;
+
+districtSelect.innerHTML = "<option value=''>Select District</option>";
+
+otherStateBox.style.display="none";
+manualDistrictBox.style.display="none";
+
+if(state === "Other"){
+
+districtSelect.style.display="none";
+otherStateBox.style.display="block";
+manualDistrictBox.style.display="block";
+
+}
+else{
+
+districtSelect.style.display="block";
+
+if(stateDistricts[state]){
+
+stateDistricts[state].forEach(function(d){
+
+const option = document.createElement("option");
+
+option.value = d;
+option.textContent = d;
+
+districtSelect.appendChild(option);
+
+});
+
+}
+
+}
+
+});
+
+}
+
+</script>
 
 </body>
 </html>
